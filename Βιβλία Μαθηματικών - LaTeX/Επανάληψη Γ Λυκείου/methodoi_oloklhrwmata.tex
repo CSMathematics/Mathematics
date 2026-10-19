@@ -1,4 +1,5 @@
 \section{Ολοκληρωτικός Λογισμός}
+\addcontentsline{ask}{askchapter}{Ολοκληρωτικός Λογισμός}
 
 \subsection{Υπολογισμός απλών ολοκληρωμάτων}
 \begin{askhsh}{Βασικές Ιδιότητες Ολοκληρωμάτων}
@@ -36,6 +37,34 @@ $\dfrac{1}{x}$ & $\ln{|x|}$ & $\displaystyle\int_{a}^{\beta}{\frac{1}{x}\mathrm{
 Έχουμε:
 \begin{align*}
 I &= \dint_1^2 \left( 3x^2 - \frac{4}{x^2} + \frac{2}{x} - e^x \right) \d x=\\&= 3 \left[\frac{x^3}{3} - 4 \frac{x^{-1}}{-1}+ 2 \ln|x|-e^x\right]_1^2=\left[\frac{x^3}{3} +\frac{4}{x}+ 2 \ln{x}-e^x\right]_1^2=\\&=\left(2^3+\frac{4}{2}+2\ln{2}-e^2\right)-\left(1^3+\frac{4}{1}+2\ln{1}-e^1\right)=5+2\ln{2}-e^2+e
+\end{align*}
+\Paradeigma{Ολοκλήρωμα δίκλαδης συνάρτησης}
+\bmath{Δίνεται η συνάρτηση
+\[
+f(x)=
+\begin{cases}
+x^2+1, & x\leq 1,\\[1mm]
+2x,    & x>1.
+\end{cases}
+\]
+Να υπολογίσετε το ολοκλήρωμα
+\[
+I=\int_{-1}^{3}f(x)\,dx.
+\]
+}
+\lysh
+Το διάστημα ολοκλήρωσης \([-1,3]\) περιέχει το σημείο \(x=1\), στο οποίο
+αλλάζει ο τύπος της συνάρτησης. Επομένως, χωρίζουμε το ολοκλήρωμα στο
+σημείο αυτό:
+
+\begin{align*}
+I
+&=\int_{-1}^{1}f(x)\,dx+\int_{1}^{3}f(x)\,dx=\int_{-1}^{1}(x^2+1)\,dx+\int_{1}^{3}2x\,dx\\
+&=\left[\frac{x^3}{3}+x\right]_{-1}^{1}
+  +\left[x^2\right]_{1}^{3}=\left(\frac13+1\right)
+  -\left(-\frac13-1\right)
+  +(9-1)=\frac{8}{3}+8
+ =\frac{32}{3}.
 \end{align*}
 
 Ομοίως εργαζόμαστε και για τον υπολογισμό ολοκληρωμάτων που περιέχουν σύνθετες συναρτήσεις, οι παράγουσες των οποίων βρίσκονται στον παρακάτω πίνακα:
@@ -402,7 +431,7 @@ I_4 &= \dint_1^2 2 \frac{2x + 1}{x^2 + x + 1} \, \d x = 2 \left[ \ln|x^2 + x + 1
 \lysh\vspace{-5mm}
 \begin{alist}
 \item 
-Έχουμε γνωστά άκρα $-2$ και $2$. Βρίσκουμε τα μηδενικά: $x^2-1=0 \Rightarrow x=\pm 1$. Στα διαστήματα $[-2,-1]\cup[1,2]$ ισχύει $f(x)\ge 0$, ενώ στο $[-1,1]$ ισχύει $f(x)\le 0$. Άρα:
+Έχουμε γνωστά άκρα $-2$ και $2$. Βρίσκουμε τις ρίζες της συνάρτησης: $x^2-1=0 \Rightarrow x=\pm 1$. Στα διαστήματα $[-2,-1]\cup[1,2]$ ισχύει $f(x)\ge 0$, ενώ στο $[-1,1]$ ισχύει $f(x)\le 0$. Άρα:
 \begin{align*}
 E&=\dint_{-2}^{-1}(x^2-1)\,\d x-\dint_{-1}^{1}(x^2-1)\,\d x+\dint_{1}^{2}(x^2-1)\,\d x=\\
 &=\left[\frac{x^3}{3}-x\right]_{-2}^{-1}-\left[\frac{x^3}{3}-x\right]_{-1}^{1}+\left[\frac{x^3}{3}-x\right]_{1}^{2}=\\
@@ -454,9 +483,9 @@ x^2=2x \Rightarrow x(x-2)=0 \Rightarrow x=0,2
 \[
 E=\dint_{0}^{2}(2x-x^2)\,\d x=\left[x^2-\frac{x^3}{3}\right]_{0}^{2}=4-\frac{8}{3}=\frac{4}{3}
 \]
-\item Δίνεται 1 άκρο το $x=0$ (άξονας $y'y$). Το άλλο άκρο είναι κοινή τομή $f(x)=g(x)$:
+\item Δίνεται ένα άκρο το $x=0$ (άξονας $y'y$). Το άλλο άκρο είναι το σημείο τομής των $C_f,C_g$ άρα:
 \[
-\sqrt{x}=x \Rightarrow x=x^2 \Rightarrow x=0,1
+f(x)=g(x)\Rightarrow\sqrt{x}=x \Rightarrow x=x^2 \Rightarrow x=0,1
 \]
 Επιλέγουμε το $\beta=1$. Στο $[0,1]$ ισχύει $\sqrt{x}\ge x$, άρα:
 \[
@@ -546,10 +575,336 @@ y-e=e(x-1)\Leftrightarrow y=ex
   \node[maincolor, fill=white, inner sep=1pt] at (0.1, 2.4) {$h(x)=e^x$};
   \node[secondcolor, fill=white, inner sep=1pt] at (1, 1.2) {$y=ex$};
   
-  \draw[-latex, purple, thick] (0.8, 0.5) node[right, fill=white, inner sep=1pt, font=\footnotesize] {$\text{Κυρτή πάνω από εφαπτομένη}$} -- (0.5, 1.2);
+  \draw[-latex, propAccent, thick] (0.8, 0.5) node[right, fill=white, inner sep=1pt, font=\footnotesize] {$\text{Κυρτή πάνω από εφαπτομένη}$} -- (0.5, 1.2);
 \end{tikzpicture}
 \end{center}
 
 \[ E = \dint_0^1 (h(x) - y_{\varepsilon\phi}) \d x = \dint_0^1 (e^x - ex) \d x = \left[e^x - e\frac{x^2}{2}\right]_0^1 = \left(e^1 - \frac{e\cdot 1^2}{2}\right) - (e^0 - 0) = \frac{e}{2} - 1 \text{ τ.μ.} \]
 
+\end{alist}
+
+\subsection{Εύρεση Συνάρτησης από Ολοκληρωτική Εξίσωση}
+\begin{askhsh}{Ολοκληρωτική Εξίσωση Σταθερού Ολοκληρώματος}
+Όταν δίνεται μια σχέση της μορφής $f(x) = g(x) + c \cdot \dint_{a}^{\beta} f(t)\d t$, όπου τα όρια $a, \beta$ είναι σταθερά:
+\bhmata\begin{bhma}
+\item Το ορισμένο ολοκλήρωμα $\dint_{a}^{\beta} f(t)\d t$ είναι ένας πραγματικός αριθμός. Τον συμβολίζουμε με $c = \dint_{a}^{\beta} f(t)\d t$.
+\item Η δοθείσα σχέση γράφεται πλέον απλούστερα: $f(x) = g(x) + c$.
+\item Αντικαθιστούμε τον τύπο της $f$ στο αρχικό ολοκλήρωμα: $\dint_{a}^{\beta} (g(t) + c)\d t = c$.
+\item Υπολογίζουμε το ολοκλήρωμα, λύνουμε την εξίσωση που προκύπτει ως προς $c$, και αντικαθιστούμε την τιμή του $c$ στον τύπο της $f(x)$.
+\end{bhma}
+\end{askhsh}
+
+\Paradeigma{Εύρεση συνάρτησης}
+\bmath{Να βρείτε τη συνεχή συνάρτηση $f: \mathbb{R} \to \mathbb{R}$ για την οποία ισχύει $f(x) = x + \dint_0^2 f(t)\d t$ για κάθε $x \in \mathbb{R}$.}
+
+\lysh
+Επειδή το ολοκλήρωμα $\dint_0^2 f(t)\d t$ είναι ένας σταθερός πραγματικός αριθμός, θέτουμε $c = \dint_0^2 f(t)\d t$.
+Η δοθείσα σχέση γράφεται:
+\[ f(x) = x + c \]
+Αντικαθιστούμε τον τύπο της $f$ στο ολοκλήρωμα και έχουμε:
+\begin{align*}
+\dint_0^2 (t + c)\d t &= c \Rightarrow
+\left[ \frac{t^2}{2} + ct \right]_0^2 = c \\
+\left( \frac{2^2}{2} + c \cdot 2 \right) - 0 &= c \Rightarrow
+2 + 2c = c \Rightarrow
+c = -2
+\end{align*}
+Επομένως, αντικαθιστώντας το $c$ βρίσκουμε τη συνάρτηση:
+\[ f(x) = x - 2 \]
+
+\subsection{Εύρεση Παραμέτρων}
+Ο παρακάτω πίνακας συνοψίζει τις βασικές περιπτώσεις ασκήσεων με παραμέτρους στα ολοκληρώματα:
+\begin{center}
+\begin{mytblr}{m{4.5cm}m{10.5cm}}
+\textbf{Περίπτωση} & \textbf{Μεθοδολογία} \\
+\textbf{Παράμετρος σε Ολοκληρωτική Εξίσωση} & Ακολουθούμε την ίδια διαδικασία (θέτουμε $c = \dint_{a}^{\beta} f(t)\d t$) και λύνουμε την εξίσωση που προκύπτει για την εύρεση της παραμέτρου. \\
+\textbf{Παράμετρος μέσα στη συνάρτηση} (με γνωστή τιμή) & Υπολογίζουμε κανονικά το ολοκλήρωμα συναρτήσει της παραμέτρου, εξισώνουμε με τη δοθείσα τιμή και λύνουμε την εξίσωση. \\
+\textbf{Εύρεση άκρων για ακρότατο ολοκληρώματος} & Το $\dint_{a}^{\beta} f(x)\d x$ γίνεται μέγιστο όταν το διάστημα $[a, \beta]$ περιλαμβάνει μόνο τις θετικές τιμές της $f$ (ή ελάχιστο για τις αρνητικές). Βρίσκουμε τις ρίζες και το πρόσημο της $f$. \\
+\textbf{Ανισοτική σχέση με ολοκλήρωμα} & Αν δίνεται ανισότητα που ισχύει για κάθε τιμή μιας παραμέτρου $\lambda \in \mathbb{R}$, υπολογίζουμε το ολοκλήρωμα για να προκύψει συνάρτηση του $\lambda$, και εφαρμόζουμε το Θεώρημα \eng{Fermat}.
+\end{mytblr}
+\end{center}
+
+\Paradeigma{Ασκήσεις με εύρεση παραμέτρου}
+\bmath{\vspace{-5mm}
+\begin{alist}
+\item Να βρείτε το $\lambda \in \mathbb{R}$ ώστε η συνάρτηση $f(x) = x^2 + \lambda \dint_0^1 f(t)\d t$ να ικανοποιεί τη σχέση $f(1) = 3$.
+\item Δίνεται η συνάρτηση $f(x) = 3x^2 - 2x + a$. Αν $\dint_0^2 f(x)\d x = 12$, να βρείτε το $a \in \mathbb{R}$.
+\item Να βρείτε τα $a, \beta \in \mathbb{R}$ με $a < \beta$ ώστε το ολοκλήρωμα $\dint_{a}^{\beta} (4 - x^2)\d x$ να γίνεται μέγιστο.
+\item Δίνεται συνεχής συνάρτηση $f: [0, \pi] \to \mathbb{R}$. Αν ισχύει $\dint_0^\pi (f(x) - \lambda \hm x)^2 \d x \ge \dint_0^\pi f^2(x)\d x$ για κάθε $\lambda \in \mathbb{R}$, να δείξετε ότι $\dint_0^\pi f(x) \hm x \d x = 0$.
+\end{alist}
+}
+
+\lysh\vspace{-5mm}
+\begin{alist}
+\item Θέτουμε $c = \dint_0^1 f(t)\d t$, οπότε $f(x) = x^2 + \lambda c$. 
+Επειδή $f(1) = 3 \Rightarrow 1^2 + \lambda c = 3 \Rightarrow \lambda c = 2$.
+Συνεπώς ο τύπος της συνάρτησης είναι $f(x) = x^2 + 2$.
+Για να βρούμε το $\lambda$, αντικαθιστούμε την $f(x)$ στο ολοκλήρωμα που θέσαμε ίσο με $c$:
+\[ c = \dint_0^1 (t^2 + 2)\d t = \left[ \frac{t^3}{3} + 2t \right]_0^1 = \frac{1}{3} + 2 = \frac{7}{3} \]
+Από τη σχέση $\lambda c = 2$ έχουμε $\lambda \cdot \frac{7}{3} = 2 \Rightarrow \lambda = \frac{6}{7}$.
+
+\item Υπολογίζουμε το ολοκλήρωμα συναρτήσει του $a$:
+\begin{align*}
+\dint_0^2 (3x^2 - 2x + a)\d x &= 12 \\
+\left[ x^3 - x^2 + a x \right]_0^2 &= 12 \\
+(2^3 - 2^2 + a \cdot 2) - 0 &= 12 \\
+8 - 4 + 2a &= 12 \\
+2a &= 8 \Rightarrow a = 4
+\end{align*}
+
+\item Θέλουμε το ολοκλήρωμα $\dint_{a}^{\beta} (4 - x^2)\d x$ να είναι μέγιστο. Αυτό συμβαίνει όταν η συνάρτηση που ολοκληρώνουμε είναι μη αρνητική στο διάστημα $[a, \beta]$ (οπότε το ολοκλήρωμα εκφράζει το εμβαδόν του αντίστοιχου χωρίου).
+Βρίσκουμε τις ρίζες και το πρόσημο της συνάρτησης $g(x) = 4 - x^2$:
+\[ 4 - x^2 = 0 \Leftrightarrow x^2 = 4 \Leftrightarrow x = -2 \text{ ή } x = 2 \]
+Το τριώνυμο $4 - x^2$ είναι θετικό εντός των ριζών, δηλαδή στο $(-2, 2)$. Άρα, το ολοκλήρωμα μεγιστοποιείται αν επιλέξουμε ως άκρα ολοκλήρωσης ακριβώς αυτές τις ρίζες. Επομένως, $a = -2$ και $\beta = 2$.
+
+\item Αναπτύσσουμε και υπολογίζουμε το πρώτο ολοκλήρωμα της ανισοτικής σχέσης:
+\begin{align*}
+\dint_0^\pi (f(x) - \lambda \hm x)^2 \d x &\ge \dint_0^\pi f^2(x)\d x \\
+\dint_0^\pi (f^2(x) - 2\lambda f(x)\hm x + \lambda^2 \hm^2 x) \d x &\ge \dint_0^\pi f^2(x)\d x \\
+\dint_0^\pi f^2(x)\d x - 2\lambda \dint_0^\pi f(x)\hm x \d x + \lambda^2 \dint_0^\pi \hm^2 x \d x &\ge \dint_0^\pi f^2(x)\d x \\
+\lambda^2 \dint_0^\pi \hm^2 x \d x - 2\lambda \dint_0^\pi f(x)\hm x \d x &\ge 0
+\end{align*}
+Θεωρούμε τη συνάρτηση $g(\lambda) = \lambda^2 \dint_0^\pi \hm^2 x \d x - 2\lambda \dint_0^\pi f(x)\hm x \d x$ με $\lambda \in \mathbb{R}$.
+Από την παραπάνω σχέση προκύπτει ότι $g(\lambda) \ge 0$ για κάθε $\lambda \in \mathbb{R}$. 
+Επίσης παρατηρούμε ότι $g(0) = 0$. 
+Συνεπώς ισχύει $g(\lambda) \ge g(0)$ για κάθε $\lambda \in \mathbb{R}$, άρα η συνάρτηση $g$ παρουσιάζει ελάχιστο στο εσωτερικό σημείο $\lambda_0 = 0$.
+Επειδή η $g$ είναι πολυώνυμο (2ου βαθμού) ως προς $\lambda$, είναι παραγωγίσιμη, οπότε από το Θεώρημα του Fermat ισχύει $g'(0) = 0$.
+Η παράγωγος της $g$ ως προς $\lambda$ είναι:
+\[ g'(\lambda) = 2\lambda \dint_0^\pi \hm^2 x \d x - 2 \dint_0^\pi f(x)\hm x \d x \]
+Για $\lambda=0$ παίρνουμε:
+\[ g'(0) = -2 \dint_0^\pi f(x)\hm x \d x \]
+Και αφού $g'(0) = 0$, καταλήγουμε ότι:
+\[ -2 \dint_0^\pi f(x)\hm x \d x = 0 \Rightarrow \dint_0^\pi f(x)\hm x \d x = 0 \]
+\end{alist}
+
+\subsection{Αναδρομικά Ολοκληρώματα}
+\begin{askhsh}{Υπολογισμός Αναδρομικού Ολοκληρώματος}
+Αναδρομικό ολοκλήρωμα είναι μια ακολουθία ολοκληρωμάτων της μορφής $I_n = \dint_{a}^{\beta} f(x, n)\,\d x$ που συνδέεται με μια \textbf{αναδρομική σχέση}.
+
+\bhmata\begin{bhma}
+\item Γράφουμε τον ορισμό: $I_n = \dint_{a}^{\beta} f(x, n)\,\d x$.
+\item \textbf{Αποδεικνύουμε την αναδρομική σχέση}: Χρησιμοποιούμε ιδιότητες ολοκληρωμάτων (γραμμικότητα, πρόσθεση / αφαίρεση σταθεράς, ταυτότητες τριγωνομετρίας ή εκθετικές ταυτότητες) ώστε να εκφράσουμε το $I_n$ σε σχέση με το $I_{n-1}$ (ή $I_{n-2}$ κ.ο.κ.).
+\item \textbf{Βρίσκουμε αρχική τιμή}: Υπολογίζουμε το $I_0$ (ή $I_1$) απευθείας.
+\item \textbf{Εφαρμόζουμε αναδρομικά} την σχέση για να βρούμε την ζητούμενη τιμή $I_n$.
+\end{bhma}
+\end{askhsh}
+
+\Paradeigma{Αναδρομικό ολοκλήρωμα}
+\bmath{Ορίζουμε $I_n = \dint_0^1 x^n e^x\,\d x$ για $n \in \mathbb{N}$.
+\begin{alist}
+\item Να αποδείξετε ότι $I_n = e - n \cdot I_{n-1}$ για κάθε $n \ge 1$.
+\item Να υπολογίσετε τα $I_0$, $I_1$ και $I_2$.
+\end{alist}
+}
+
+\lysh\vspace{-5mm}
+\begin{alist}
+\item Αρχικά έχουμε:
+\begin{align*}
+I_n &= \dint_0^1 x^n e^x\,\d x = \dint_0^1 x^n (e^x)'\,\d x
+\end{align*}
+Χρησιμοποιούμε τον κανόνα παραγώγισης γινομένου και λύνουμε ως προς τη συνάρτηση που βρίσκεται μέσα στο ολοκλήρωμα:
+\[ (x^n \cdot e^x)' = n x^{n-1} e^x + x^n e^x \Rightarrow x^n e^x = (x^n e^x)' - n x^{n-1} e^x \]
+Άρα το ολοκλήρωμα γράφεται:
+\begin{align*}
+I_n &= \dint_0^1 \bigl[(x^n e^x)' - n x^{n-1} e^x\bigr]\,\d x \\
+&= \bigl[x^n e^x\bigr]_0^1 - n \dint_0^1 x^{n-1} e^x\,\d x \\
+&= (1^n \cdot e^1 - 0^n \cdot e^0) - n\, I_{n-1} \\
+&= e - n\, I_{n-1}
+\end{align*}
+
+\item Αντικαθιστούμε στον τύπο όπου $n=0,1$ και $2$ και υπολογίζουμε κάθε ολοκλήρωμα που προκύπτει. Για $n=0$ έχουμε:
+\[ I_0 = \dint_0^1 e^x\,\d x = \bigl[e^x\bigr]_0^1 = e - 1 \]
+Με την αναδρομική σχέση για $n=1$:
+\[ I_1 = e - 1 \cdot I_0 = e - (e-1) = 1 \]
+Και για $n=2$:
+\[ I_2 = e - 2 \cdot I_1 = e - 2 \cdot 1 = e - 2 \]
+\end{alist}
+
+\subsection{Απόδειξη Σχέσεων με Ολοκληρώματα}
+\begin{askhsh}{Απόδειξη Ισότητας ή Ανισότητας Ολοκληρωμάτων}
+Οι αποδείξεις σχέσεων με ολοκληρώματα στηρίζονται στις παρακάτω τεχνικές:
+\begin{center}
+\begin{mytblr}{m{4.5cm}m{10.5cm}}
+\textbf{Τεχνική} & \textbf{Εφαρμογή} \\
+\textbf{Χρήση έτοιμης ανισότητας} & Αν $f(x) \le g(x)$ για κάθε $x \in [a,\beta]$, τότε $\dint_{a}^{\beta} f(x)\d x \le \dint_{a}^{\beta} g(x)\d x$. \\
+\textbf{Με ολικά ακρότατα} & Αν $m \le f(x) \le M$ για κάθε $x \in [a,\beta]$, τότε $m(\beta-a) \le \dint_{a}^{\beta} f(x)\d x \le M(\beta-a)$. \\
+\textbf{Γραμμικότητα / Ιδιότητες} & Χρησιμοποιούμε $\dint_{a}^{\beta} [f+g]\d x = \dint_{a}^{\beta} f\d x + \dint_{a}^{\beta} g\d x$ και $\dint_{a}^{\gamma} f\d x = \dint_{a}^{\beta} f\d x + \dint_{\beta}^{\gamma} f\d x$.
+\end{mytblr}
+\end{center}
+\end{askhsh}
+
+\Paradeigma{Απόδειξη σχέσεων με ολοκληρώματα}
+\bmath{\vspace{-5mm}
+\begin{alist}
+\item Να αποδείξετε ότι $\dint_0^1 e^{-x^2}\d x \ge 1 - \dfrac{1}{e}$.
+\item Να αποδείξετε ότι για κάθε συνεχή συνάρτηση $f:[0,1]\to\mathbb{R}$ με $f(x) \ge 0$ ισχύει:
+\[ \left(\dint_0^1 f(x)\d x\right)^2 \le \dint_0^1 f^2(x)\d x \]
+\end{alist}
+}
+
+\lysh\vspace{-5mm}
+\begin{alist}
+\item Για $x \in [0,1]$ ισχύει $x^2 \le x$, άρα $-x^2 \ge -x$, οπότε:
+\[ e^{-x^2} \ge e^{-x} \quad \text{για κάθε } x\in[0,1] \]
+Από τη μονοτονία του ολοκληρώματος:
+\[ \dint_0^1 e^{-x^2}\d x \ge \dint_0^1 e^{-x}\d x = \bigl[-e^{-x}\bigr]_0^1 = -e^{-1} + e^0 = 1 - \frac{1}{e} \]
+
+\item Ορίζουμε τη συνάρτηση $g:[0,1]\to\mathbb{R}$ με:
+\[ g(t) = \dint_0^1 (f(x) - t)^2\d x, \quad t \in \mathbb{R} \]
+Αναπτύσσουμε:
+\begin{align*}
+g(t) &= \dint_0^1 \bigl(f^2(x) - 2tf(x) + t^2\bigr)\d x \\
+&= \dint_0^1 f^2(x)\d x - 2t\dint_0^1 f(x)\d x + t^2
+\end{align*}
+Θέτουμε $A = \dint_0^1 f^2(x)\d x$ και $B = \dint_0^1 f(x)\d x$, οπότε:
+\[ g(t) = t^2 - 2Bt + A \]
+Επειδή $(f(x)-t)^2 \ge 0$ για κάθε $x,t$, ισχύει $g(t) \ge 0$ για κάθε $t\in\mathbb{R}$.
+Άρα η διακρίνουσα του τριωνύμου $g(t)$ ως προς $t$ είναι $\Delta \le 0$:
+\[ \Delta = (2B)^2 - 4A = 4B^2 - 4A \le 0 \Rightarrow B^2 \le A \]
+Δηλαδή:
+\[ \left(\dint_0^1 f(x)\d x\right)^2 \le \dint_0^1 f^2(x)\d x \]
+\end{alist}
+
+\subsection{Ολοκλήρωμα Αντίστροφης Συνάρτησης}
+\begin{askhsh}{Υπολογισμός ολοκληρώματος αντίστροφης μέσω γνωστού ολοκληρώματος}
+Αν η $f$ είναι \textbf{γνησίως μονότονη} και \textbf{συνεχής} στο $[a,\beta]$, τότε είναι αντιστρέψιμη και ισχύει:
+\[
+\dint_{a}^{\beta} f(x)\,\d x + \dint_{f(a)}^{f(\beta)} f^{-1}(y)\,\d y = \beta\cdot f(\beta) - a\cdot f(a)
+\]
+\bhmata
+\wrapr{-10mm}{10}{5cm}{-5mm}{\begin{tikzpicture}
+\begin{axis}[
+  axis lines=center,
+  xlabel={$x$}, ylabel={$y$},
+  xmin=-0.25, xmax=2.0,
+  ymin=-0.25, ymax=4.5,
+  xtick={0.7, 1.4},
+  xticklabels={$a$, $\beta$},
+  ytick={2.01, 4.06},
+  yticklabels={$f(a)$, $f(\beta)$},
+  axis line style={-latex, thin},
+  tick style={thin, black},
+  xlabel style={anchor=north west},
+  ylabel style={anchor=south east},
+  width=5.5cm, height=7cm,
+  clip=false,
+]
+%--- Μικρό γκρι ορθογώνιο: αφαιρούμενη γωνία α·f(α) ---
+\addplot[fill=gray!25, fill opacity=0.55, draw=gray!45, thin]
+  coordinates {(0,0) (0.7,0) (0.7,2.01) (0,2.01) (0,0)};
+\node[gray!65, font=\tiny] at (axis cs:0.35,1.0) {$a f(a)$};
+%--- Περιοχή 1: κάτω από f (ολοκλήρωμα f από α ως β) ---
+\addplot[name path=curve_f, draw=none, domain=0.7:1.4, samples=80] {exp(x)};
+\addplot[name path=x_ax,    draw=none, domain=0.7:1.4] {0};
+\addplot[fill=maincolor!35, fill opacity=0.75, draw=none]
+  fill between[of=curve_f and x_ax];
+%--- Περιοχή 2: αριστερά της καμπύλης (ολοκλήρωμα f⁻¹) ---
+\addplot[name path=inv_f,  draw=none, domain=2.01:4.06, samples=80, variable=\t]
+  ({ln(\t)}, {\t});
+\addplot[name path=y_ax_s, draw=none, domain=2.01:4.06, samples=2,  variable=\t]
+  ({0}, {\t});
+\addplot[fill=secondcolor!35, fill opacity=0.75, draw=none]
+  fill between[of=inv_f and y_ax_s];
+%--- Κύρια καμπύλη y = e^x ---
+\addplot[very thick, maincolor, domain=0.15:1.55, samples=100]
+  {exp(x)} node[pos=1, right, font=\tiny] {$y=f(x)$};
+%--- Βοηθητικές διακεκομμένες ---
+\draw[dashed, gray!55] (axis cs:0.7,0)    -- (axis cs:0.7,4.06);
+\draw[dashed, gray!55] (axis cs:0,4.06)  -- (axis cs:1.4,4.06) -- (axis cs:1.4,0);
+\draw[dashed, gray!55] (axis cs:0,2.01)  -- (axis cs:1.4,2.01);
+%--- Σημεία ---
+\addplot[only marks, mark=*, mark size=1.5pt, black]
+  coordinates {(0.7,2.01) (1.4,4.06)};
+\node[above left,  font=\tiny] at (axis cs:0.7,2.01) {$(a,f(a))$};
+\node[above right, font=\tiny] at (axis cs:1.4,4.06) {$(\beta,f(\beta))$};
+\node[below left,  font=\tiny] at (axis cs:0,0)       {$O$};
+%--- Ετικέτες εμβαδών ---
+\node[maincolor!85!black, font=\scriptsize\bfseries] at (axis cs:1.05,0.7)
+  {$\dint_a^\beta\! f$};
+\node[secondcolor!70!black, font=\scriptsize\bfseries] at (axis cs:0.35,3.0)
+  {$\dint_{f(a)}^{f(\beta)}\!\! f^{-1}$};
+\end{axis}
+\end{tikzpicture}}{
+\begin{bhma}
+\item Εντοπίζουμε ποια από τις δύο ποσότητες θέλουμε να υπολογίσουμε και ποια είναι η γνωστή.
+\item Χρησιμοποιούμε τη σχέση αντίστροφης για να εκφράσουμε το άγνωστο ολοκλήρωμα.
+\item Υπολογίζουμε τους όρους $\beta\cdot f(\beta)$ και $a\cdot f(a)$ (ή αντίστοιχα $f(\beta)\cdot\beta$ και $f(a)\cdot a$) αντικαθιστώντας τα άκρα.
+\item Αντικαθιστούμε τις γνωστές τιμές και βρίσκουμε το ζητούμενο ολοκλήρωμα.
+\end{bhma}
+\textbf{Γεωμετρική ερμηνεία:} Το άθροισμα $\dint_{a}^{\beta} f(x)\,\d x + \dint_{f(a)}^{f(\beta)} f^{-1}(y)\,\d y$ ισούται με το εμβαδόν του ορθογωνίου με κορυφές $(0,0)$, $(\beta,0)$, $(\beta,f(\beta))$, $(0,f(\beta))$ μείον το ορθογώνιο $(0,0)$, $(a,0)$, $(a,f(a))$, $(0,f(a))$, δηλαδή ακριβώς $\beta\cdot f(\beta) - a\cdot f(a)$.}
+\end{askhsh}
+\vspace{1cm}
+\Paradeigma{Ολοκλήρωμα αντίστροφης συνάρτησης}
+\bmath{Δίνεται ότι $\dint_0^1 e^x\,\d x = e - 1$.
+\begin{alist}
+\item Να βρείτε το $\dint_1^e \ln x\,\d x$ χρησιμοποιώντας την ιδιότητα της αντίστροφης συνάρτησης.
+\item Να επαληθεύσετε το αποτέλεσμα υπολογίζοντας το ολοκλήρωμα απευθείας.
+\end{alist}
+}
+
+\lysh
+\begin{alist}
+\item Η $f(x) = e^x$ είναι γνησίως αύξουσα στο $[0,1]$, με $f(0)=1$ και $f(1)=e$, οπότε η αντίστροφή της είναι η $f^{-1}(y) = \ln y$.
+
+Εφαρμόζουμε τη σχέση αντίστροφης συνάρτησης για $a=0$, $\beta=1$:
+\[
+\dint_0^1 e^x\,\d x + \dint_{f(0)}^{f(1)} \ln y\,\d y = 1\cdot f(1) - 0\cdot f(0)
+\]
+\[
+\dint_0^1 e^x\,\d x + \dint_1^e \ln y\,\d y = 1\cdot e - 0\cdot 1 = e
+\]
+Αντικαθιστούμε $\dint_0^1 e^x\,\d x = e-1$:
+\[
+(e-1) + \dint_1^e \ln y\,\d y = e \Rightarrow \dint_1^e \ln y\,\d y = 1
+\]
+
+\item Επαλήθευση: γνωρίζουμε ότι $(\ln x)' = \frac{1}{x}$ και άρα $(x\ln x - x)' = \ln x + x\cdot\frac{1}{x} - 1 = \ln x$, οπότε μια παράγουσα του $\ln x$ είναι η $x\ln x - x$. Επομένως:
+\[
+\dint_1^e \ln x\,\d x = \bigl[x\ln x - x\bigr]_1^e = (e\ln e - e) - (1\cdot\ln 1 - 1) = (e - e) - (0 - 1) = 0 + 1 = 1.
+\]
+\end{alist}
+
+\begin{askhsh}{Υπολογισμός ολοκληρώματος αντίστροφης με αντικατάσταση}
+Για να υπολογίσουμε ολοκληρώματα της μορφής $\dint_{a}^{b} f^{-1}(x)\,\d x$ κυρίως όταν δεν γνωρίζουμε τον τύπο της αντίστροφης συνάρτησης, εργαζόμαστε ως εξής:
+
+\bhmata\begin{bhma}
+\item Θέτουμε $u = f^{-1}(x) \Leftrightarrow x = f(u)$ και υπολογίζουμε $\d x = f'(u)\,\d u$.
+\item Μετασχηματίζουμε τα άκρα: $x=a \Rightarrow u = f^{-1}(a)$, $\;x=b \Rightarrow u = f^{-1}(b)$.
+\item Αντικαθιστούμε στο ολοκλήρωμα και υπολογίζουμε το $\dint_{f^{-1}(a)}^{f^{-1}(b)} u\cdot f'(u)\,\d u$.
+\end{bhma}
+\end{askhsh}
+
+\Paradeigma{Ολοκλήρωμα αντίστροφης με αντικατάσταση}
+\bmath{Δίνεται η συνάρτηση $f(x) = x^3 + x$, $\; x \in \mathbb{R}$.
+\begin{alist}
+\item Να αποδείξετε ότι η συνάρτηση $f$ αντιστρέφεται.
+\item Να υπολογίσετε το ολοκλήρωμα $\dint_0^2 f^{-1}(x)\,\d x$.
+\end{alist}
+}
+
+\lysh
+\begin{alist}
+\item Η συνάρτηση $f$ είναι παραγωγίσιμη στο $\mathbb{R}$ με:
+\[ f'(x) = 3x^2 + 1 \]
+Επειδή $3x^2 \ge 0$ για κάθε $x \in \mathbb{R}$, έχουμε $f'(x) \ge 1 > 0$ για κάθε $x \in \mathbb{R}$. 
+Άρα η συνάρτηση $f$ είναι γνησίως αύξουσα στο $\mathbb{R}$, οπότε είναι $1-1$ και συνεπώς αντιστρέφεται.
+
+\item Θέλουμε να υπολογίσουμε το ολοκλήρωμα $I = \dint_0^2 f^{-1}(x)\,\d x$.
+Παρόλο που δεν μπορούμε να βρούμε τον τύπο της $f^{-1}$, μπορούμε να υπολογίσουμε το ολοκλήρωμα με αντικατάσταση. 
+
+Θέτουμε $u = f^{-1}(x) \Leftrightarrow x = f(u)$, άρα $\d x = f'(u)\,\d u = (3u^2 + 1)\,\d u$.
+
+Βρίσκουμε τα νέα άκρα ολοκλήρωσης λύνοντας εξισώσεις (με προφανή ρίζα η οποία είναι μοναδική λόγω μονοτονίας της $f$):
+\begin{itemize}
+\item Για $x=0$: $f(u) = 0 \Leftrightarrow u^3 + u = 0 \Leftrightarrow u(u^2+1)=0 \Leftrightarrow u=0$.
+\item Για $x=2$: $f(u) = 2 \Leftrightarrow u^3 + u = 2 \Leftrightarrow u=1$ (προφανής).
+\end{itemize}
+
+Μετασχηματίζουμε το ολοκλήρωμα:
+\begin{align*}
+\dint_0^2 f^{-1}(x)\,\d x &= \dint_0^1 u \cdot f'(u)\,\d u \\
+&= \dint_0^1 u \cdot (3u^2 + 1)\,\d u = \dint_0^1 (3u^3 + u)\,\d u \\
+&= \left[ \frac{3u^4}{4} + \frac{u^2}{2} \right]_0^1 = \left( \frac{3}{4} + \frac{1}{2} \right) - 0 = \frac{5}{4}
+\end{align*}
 \end{alist}

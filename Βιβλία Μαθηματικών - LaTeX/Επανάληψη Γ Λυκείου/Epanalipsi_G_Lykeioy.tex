@@ -21,8 +21,8 @@
 % 2. ΣΤΗΣΙΜΟ ΣΕΛΙΔΑΣ (GEOMETRY & FANCYHDR)
 % ==============================================================================
 \usepackage[
-    paperwidth=21.6cm,      % Το μέγεθος χαρτιού του PDF (Καθαρό + 3mm Bleed γύρω γύρω)
-    paperheight=30.3cm,
+    paperwidth=21.5cm,      % Το μέγεθος χαρτιού του PDF (Καθαρό + 3mm Bleed γύρω γύρω)
+    paperheight=30.2cm,
     layoutwidth=21.0cm,     % Το τελικό (κομμένο) μέγεθος του βιβλίου
     layoutheight=29.7cm,
     layoutvoffset=3mm,      % Κεντράρισμα του καθαρού μεγέθους κάθετα
@@ -105,16 +105,19 @@
 %\usepackage[usenames,dvipsnames,cmyk,table,x11names]{xcolor}
 \usepackage[table]{xcolor}
 \usepackage{xcolor-material}
-\definecolor{orange}{HTML}{ff7300}
-\definecolor{titlecolor}{HTML}{cd0f00}
+\definecolor{orange}{cmyk}{0,0.55,1,0}
+\definecolor{titlecolor}{cmyk}{0,0.93,1,0.20}
 \definecolor{check}{HTML}{8bdd28}
 \definecolor{error}{HTML}{ee1313}
-\definecolor{maincolor}{HTML}{1e96ff}
-\definecolor{secondcolor}{RGB}{210,20,210}
-\definecolor{thirdcolor}{RGB}{110,195,7}
-\definecolor{propDark}{RGB}{84, 73, 192}    % deep purple header
-\definecolor{propLight}{RGB}{238, 237, 254}  % lavender body bg
-\definecolor{propAccent}{RGB}{127, 119, 221} % accent bar
+\definecolor{maincolor}{cmyk}{0.88,0.41,0,0}
+\definecolor{secondcolor}{cmyk}{0,0.90,0,0.18}
+\definecolor{thirdcolor}{cmyk}{0.44,0,0.96,0.24}
+\definecolor{propDark}{cmyk}{0.56,0.62,0,0.25}    % deep purple header
+\definecolor{propLight}{cmyk}{0.06,0.07,0,0}  % lavender body bg
+\definecolor{propAccent}{cmyk}{0.43,0.46,0,0.13} % accent bar
+\definecolor{antipDark}{cmyk}{0,0.73,0.73,0.38}
+\definecolor{antipAccent}{cmyk}{0,0.65,0.56,0.18}
+\definecolor{antipLight}{cmyk}{0,0.07,0.07,0.01}
 \def\xrwma{maincolor}
 
 
@@ -200,6 +203,15 @@ row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},row
   hline{2} = {.7mm}, % midrule  
 }
 \SetTblrOuter[longtblr]{theme=mytabletheme}
+\SetTblrInner[longtblr]{
+rowspec={t{7mm}},columns = {c},
+  width = 0.85\linewidth,
+  row{odd} = {bg=maincolor!20!white,fg=black,ht=8mm},
+ row{even} = {bg=maincolor!70!white,fg=black,ht=8mm},
+hlines={white},vlines={white},
+row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},rowhead = 1,
+  hline{2} = {.7mm}, % midrule  
+}
 
 \NewTblrEnviron{myhtblr}
 \SetTblrOuter[myhtblr]{theme=mytabletheme}
@@ -284,10 +296,34 @@ row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},row
 
 \titlecontents{subsection}[4.5em]
 {\addvspace{1pt}\small\fontfamily{maksf}\selectfont\color{black!70}}%
-{\contentslabel[\thecontentslabel]{2.5em}}%
+{\contentslabel[\thecontentslabel]{3.5em}}%
 {}%
 {\color{black!30}\titlerule*[0.5pc]{.}\color{black!70}\contentspage}%
 []
+
+% --- Πίνακας Μεθοδολογίας ---
+\makeatletter
+\newcommand\listofaskhseis{%
+    \chapter*{\textcolor{maincolor}{\kerkissans{Ευρετήριο Μεθοδολογίας}}}%
+    \addcontentsline{toc}{chapter}{Πίνακας Μεθοδολογίας}%
+    \@starttoc{ask}%
+}
+\makeatother
+
+\titlecontents{askchapter}[0pc]
+{\addvspace{12pt}\large\bfseries\fontfamily{maksf}\selectfont\color{maincolor!80!black}}%
+{}%
+{}%
+{\color{maincolor!80!black}\hfill\contentspage}%
+[\addvspace{2pt}\color{maincolor!20}\titlerule\addvspace{2pt}]
+
+\titlecontents{askhsh}[2em]
+{\addvspace{3pt}\normalsize\fontfamily{maksf}\selectfont\color{black}}%
+{\contentslabel[\thecontentslabel]{2.5em}}%
+{}%
+{\color{black!30}\titlerule*[0.5pc]{.}\color{black}\contentspage}%
+[]
+% -----------------------------
 
 % ΔΙΟΡΘΩΣΗ: Νέες εντολές για τη διαχείριση της εικόνας του κεφαλαίου
 \newcommand{\chapterimagefile}{cover.png} % Ορίζουμε μια προεπιλεγμένη εικόνα
@@ -303,11 +339,11 @@ row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},row
         \includegraphics[width=\paperwidth, trim={0 0pt 0 0}, clip]{\chapterimagefile}
     };
     \node[
-        name=chnumber,fill=secondcolor!50!black, opacity=0.7,text=white,anchor=north west,outer sep=0pt,
+        name=chnumber,fill=secondcolor!70!black, opacity=0.7,text=white,anchor=north west,outer sep=0pt,
         rotate=90,font=\sffamily\bfseries,minimum height=2.4cm,minimum width=4cm,inner sep=20pt,text depth=-1.5cm,text height=0.8cm,
     ] at (headerimage.south west) {\kerkissans{\hspace{1cm}Κεφάλαιο {\Huge \thechapter}} };
     \node[
-        name=chtitle,anchor=north west,fill=maincolor!50!black,outer sep=0pt,
+        name=chtitle,anchor=north west,fill=maincolor!80!black,outer sep=0pt,
         minimum width=\paperwidth-2cm,
         minimum height=2.5cm,text=white,font=\sffamily\bfseries
     ] at (chnumber.south west) {\kerkissans{
@@ -359,7 +395,7 @@ row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},row
 \titleformat{\subsection}[hang]
 {\large\bfseries\fontfamily{maksf}\selectfont}
 {\begin{tikzpicture}[baseline=(char.base)]
-    \node[anchor=base, shape=rectangle, fill=maincolor!70!black, inner sep=5pt, text=white] (char) {\thesubsection};
+    \node[anchor=base, shape=rectangle, fill=maincolor!80!black, inner sep=5pt, text=white] (char) {\thesubsection};
 \end{tikzpicture}}
 {0.5em}
 {\color{black!90}#1}
@@ -392,16 +428,16 @@ row{1} = {bg=maincolor!70!black, fg=white, font=\bfseries\fontfamily{maksf}},row
 \newcommand{\Thema}{\refstepcounter{thema}{\textbf{\textcolor{\xrwma}{\faPenSquare\ \  \large \kerkissans{\textbf{{\thethema}ο\hspace{2mm}Θέμα}}}}}\hspace{0mm}}{}
 
 \newcounter{askhsh}[section]
-\renewcommand{\theaskhsh}{\thechapter.\arabic{askhsh}}   
+\renewcommand{\theaskhsh}{\arabic{section}.\arabic{askhsh}}   
 \newcommand{\Askhsh}{\refstepcounter{askhsh}{\textbf{\textcolor{\xrwma}{\faPenSquare\ \  \large \kerkissans{\textbf{Άσκηση\hspace{2mm}\theaskhsh}}}}}\hspace{1mm}}{}
 
 \newcounter{problhma}[section]
 \renewcommand{\theproblhma}{\thechapter.\arabic{problhma}}   
 \newcommand{\Problhma}{\refstepcounter{problhma}{\textbf{\textcolor{\xrwma}{\faPen\ \  \large \kerkissans{\textbf{Πρόβλημα\hspace{2mm}\theproblhma}}}}}\hspace{1mm}}{}
 
-\newcounter{paradeigma}[chapter]
+\newcounter{paradeigma}[section]
 \renewcommand{\theparadeigma}{\kerkissans{\arabic{paradeigma}}}   
-\newcommand{\Paradeigma}[1]{\refstepcounter{paradeigma}\kerkissans{\bmath{\textcolor{secondcolor!80!black}{\faPlay\large \ \ Παράδειγμα\hspace{2mm}\thechapter.\theparadeigma\;:\;}\hspace{1mm}  #1}}\\}{}
+\newcommand{\Paradeigma}[1]{\refstepcounter{paradeigma}\kerkissans{\bmath{\textcolor{secondcolor!80!black}{\faPlay\large \ \ Παράδειγμα\hspace{2mm}\arabic{section}.\theparadeigma\;:\;}\hspace{1mm}  #1}}\\}{}
 
 \newcommand{\Prosoxi}[1]{\faExclamationTriangle\ \ \ \textbf{\kerkissans{Προσοχή}}}{}
 
@@ -445,13 +481,17 @@ colframe=white,leftrule=0mm,sharp corners,coltitle=black]
 \renewcommand{\themanum}{#1}}
 {\end{tcolorbox}}
 
+\makeatletter
 \newenvironment{askhsh}[1]
 {\begin{tcolorbox}[title=\Askhsh\ \ :\ \  {\textcolor{black}{\kerkissans{\bmath{#1}}}},breakable,
 enhanced standard,titlerule=-.2pt,toprule=0pt, rightrule=0pt, bottomrule=0pt,
 colback=white,left=2mm,top=1mm,bottom=0mm,
 boxrule=0pt,
-colframe=white,borderline west={1.5mm}{0pt}{\xrwma},leftrule=2mm,sharp corners,coltitle=\xrwma]}
+colframe=white,borderline west={1.5mm}{0pt}{\xrwma},leftrule=2mm,sharp corners,coltitle=\xrwma]%
+\addcontentsline{ask}{askhsh}{\protect\numberline{\theaskhsh}#1}%
+\protected@edef\@currentlabel{Άσκηση \theaskhsh\ -- #1}}
 {\end{tcolorbox}}
+\makeatother
 
 \newenvironment{problhma}[1]
 {\begin{tcolorbox}[title=\Problhma\kerkissans{\textbf{\large{  #1}}},breakable,
@@ -549,7 +589,59 @@ enhanced standard,
 \renewcommand{\theprotash}{\arabic{protash}}
 \newcommand{\protash}[1]{\refstepcounter{protash}{\bf\kerkissans{\textcolor{\xrwma}{\faBookmark\hspace{2mm}\LARGE{\theprotash\hspace{2mm}#1}}\\}}\hspace{1mm}}{}
 
+% Μετρητής αντιπαραδειγμάτων
+\newcounter{antiparadeigma}[section]
+\renewcommand{\theantiparadeigma}{\arabic{antiparadeigma}}
 
+% Τίτλος και αυτόματη αρίθμηση
+\newcommand{\antiparadeigmatitle}{%
+  \refstepcounter{antiparadeigma}%
+  {\kerkissans{\textcolor{white}{\faTimesCircle\hspace{2mm}\large Αντιπαράδειγμα\hspace{2mm}
+      \theantiparadeigma}
+    }
+  }
+}
+
+% Περιβάλλον Antiparadeigmabox
+\newenvironment{Αntiparadeigmabox}[1]
+{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    title={\antiparadeigmatitle\textcolor{white}{\hspace{1mm}:\hspace{2mm}{\bfseries\large\kerkissans{#1}}}
+    },
+    sharp corners=all,
+    boxrule=0pt,
+    frame hidden,
+    attach boxed title to top left={
+      yshift=0pt,
+      xshift=0pt
+    },
+    boxed title style={
+      sharp corners,
+      colback=antipDark,
+      colframe=antipDark,
+      boxrule=0pt,
+      top=6pt,
+      bottom=6pt,
+      left=12pt,
+      right=12pt
+    },
+    coltitle=white,
+    fonttitle=\bfseries\small,
+    colback=antipLight,
+    colframe=antipLight,
+    top=12pt,
+    bottom=10pt,
+    left=14pt,
+    right=14pt,
+    borderline west={3pt}{0pt}{antipAccent},
+    before upper={\parindent=0pt}
+  ]
+}
+{
+  \end{tcolorbox}%
+}
 % ==============================================================================
 % 8. ΔΙΑΦΟΡΕΣ ΒΟΗΘΗΤΙΚΕΣ ΕΝΤΟΛΕΣ (MACROS)
 % ==============================================================================
@@ -633,6 +725,74 @@ enhanced standard,
 \ExplSyntaxOff
 
 
+%----------------------------------------------------------
+% Στοιχεία βιβλίου
+%----------------------------------------------------------
+
+\newcommand{\BookTitle}{Μαθηματικά Γ' Λυκείου}
+\newcommand{\BookSubtitle}{Η τελική επανάληψη}
+
+\newcommand{\BookAuthor}{Φρόνιμος Σπύρος}
+\newcommand{\AuthorProfession}{Μαθηματικός}
+
+\newcommand{\AuthorEmail}{spyrosfronimos@gmail.com}
+
+\newcommand{\PublisherName}{Αυτοέκδοση}
+\newcommand{\PublicationCity}{Κέρκυρα}
+\newcommand{\PublicationYear}{2026}
+
+\newcommand{\EditionNumber}{Πρώτη έκδοση}
+\newcommand{\EditionDate}{Σεπτμβριος 2026}
+
+\newcommand{\PrintISBN}{978-............}
+
+\newcommand{\EditorName}{Μαρία - Σπυριδούλα Πρεντουλή}
+\newcommand{\ProofreaderName}{Μαρία - Σπυριδούλα Πρεντουλή}
+\newcommand{\CoverDesigner}{Ονοματεπώνυμο}
+\newcommand{\TypesetterName}{Ονοματεπώνυμο}
+
+\newcommand{\PrintingCompany}{Expresta}
+
+% Αφήστε κενό το πεδίο αν δεν χρησιμοποιείται.
+\newcommand{\DistributorName}{}
+
+%----------------------------------------------------------
+% Βοηθητική εντολή για γραμμές στοιχείων
+%----------------------------------------------------------
+
+\newcommand{\PublicationEntry}[2]{%
+  \noindent
+  \begin{minipage}[t]{0.34\textwidth}
+    \raggedright
+    \textbf{#1}
+  \end{minipage}%
+  \hfill
+  \begin{minipage}[t]{0.62\textwidth}
+    \raggedright
+    #2
+  \end{minipage}
+  \par\vspace{2.5mm}
+}
+
+%----------------------------------------------------------
+% Περιβάλλον σελίδας copyright
+%----------------------------------------------------------
+
+\newenvironment{CopyrightPage}
+{%
+  \cleardoublepage
+  \thispagestyle{empty}
+  \begingroup
+  \small
+  \setstretch{1.12}
+}
+{%
+  \par
+  \endgroup
+  \clearpage
+}
+
+
 
 \begin{document}
 \NineColors{saturation=high}
@@ -643,11 +803,11 @@ enhanced standard,
 \textcolor{black}{{\faIcon{map-marker-alt}} : Ιακώβου Πολυλά 24 - \ Πεζόδρομος\,\,|\,\,{\faIcon{phone-alt}} : 26610 20144\,\,|\,\, {\faIcon{mobile-alt}} : 6932327283 - 6955058444\\
 \rule{14.7cm}{.1mm}\\
 \vspace{2mm}
-{\kerkissans{\bmath{\today}}}}\\
+{\kerkissans{\bmath{\the\year}}}}\\
 \vspace{3cm}
 {\Huge \kerkissans{\textbf{Μαθηματικά Γ' Λυκείου}}}\\
 \vspace*{1cm}
-{\LARGE \kerkissans{\textbf{ΤΥΠΟΛΟΓΙΟ ΚΑΙ ΜΕΘΟΔΟΛΟΓΙΑ}\\[2mm]\textbf{ΒΑΣΙΚΩΝ ΑΣΚΗΣΕΩΝ}}}
+{\LARGE \kerkissans{\textbf{Η ΤΕΛΙΚΗ}\\[2mm]\textbf{{\Huge \textcolor{maincolor}{ΕΠΑΝΑΛΗΨΗ}}}}}
 \vspace*{3cm}\\
 \begin{tikzpicture}[domain=0:9,x=1cm,y=2cm]
 \tkzInit[xmin=-1,xmax=7,ymin=-.5,ymax=1.2,ystep=1]
@@ -677,7 +837,110 @@ enhanced standard,
 \end{center}
 \pagenumbering{gobble}
 \newpage
-\null
+%==========================================================
+% ΣΕΛΙΔΑ COPYRIGHT
+%==========================================================
+\begin{center}
+\begin{minipage}{17cm}
+{\Large\bfseries \BookTitle\par}
+
+\vspace{1mm}
+
+{\normalsize\itshape \BookSubtitle\par}
+
+\vspace{5mm}
+
+{\large \BookAuthor\par}
+
+\vspace{12mm}
+
+%----------------------------------------------------------
+% Πνευματικά δικαιώματα
+%----------------------------------------------------------
+
+\textcopyright\
+\PublicationYear\
+\BookAuthor
+
+\vspace{4mm}
+
+\noindent
+Με επιφύλαξη παντός δικαιώματος.
+
+\vspace{3mm}
+
+\noindent
+Απαγορεύεται η ολική ή μερική αναπαραγωγή, αποθήκευση σε
+σύστημα ανάκτησης, διανομή, αναδημοσίευση, μετάδοση,
+μετάφραση ή διασκευή του παρόντος έργου, με οποιοδήποτε
+μέσο ή μορφή, ηλεκτρονική, μηχανική, φωτοτυπική, ηχητική
+ή άλλη, χωρίς την προηγούμενη έγγραφη άδεια του κατόχου
+των πνευματικών δικαιωμάτων, εκτός από τις περιπτώσεις
+που επιτρέπονται ρητά από την ισχύουσα νομοθεσία.
+
+\vspace{4mm}
+
+\noindent
+Η αναφορά σύντομων αποσπασμάτων επιτρέπεται αποκλειστικά
+για σκοπούς κριτικής, επιστημονικής έρευνας, διδασκαλίας
+ή παρουσίασης, με την προϋπόθεση ότι αναφέρεται σαφώς η
+πηγή και το όνομα του συγγραφέα.
+
+\vspace{5mm}
+
+%----------------------------------------------------------
+% Βιβλιογραφικά και εκδοτικά στοιχεία
+%----------------------------------------------------------
+
+{\normalsize\bfseries \kerkissans{Στοιχεία έκδοσης}}
+
+\vspace{5mm}
+
+\PublicationEntry{Τίτλος:}{\BookTitle}
+
+\PublicationEntry{Υπότιτλος:}{\BookSubtitle}
+
+\PublicationEntry{Συγγραφέας:}{\BookAuthor}
+
+\PublicationEntry{Ιδιότητα:}{\AuthorProfession}
+
+\PublicationEntry{Έκδοση:}{\EditionNumber}
+
+\PublicationEntry{Ημερομηνία έκδοσης:}{\EditionDate}
+
+\PublicationEntry{Τόπος έκδοσης:}{\PublicationCity}
+
+\PublicationEntry{Εκδότης:}{\PublisherName}
+
+\PublicationEntry{\eng{ISBN} έντυπης έκδοσης:}{\PrintISBN}
+
+\vspace{4mm}
+
+%----------------------------------------------------------
+% Συντελεστές έκδοσης
+%----------------------------------------------------------
+
+{\normalsize\bfseries \kerkissans{Συντελεστές έκδοσης}}
+
+\vspace{5mm}
+
+\PublicationEntry{Επιμέλεια κειμένου:}{\EditorName}
+
+\PublicationEntry{Γλωσσική επιμέλεια:}{\ProofreaderName}
+
+%\PublicationEntry{Σχεδιασμός εξωφύλλου:}{\CoverDesigner}
+%
+%\PublicationEntry{Σελιδοποίηση:}{\TypesetterName}
+
+\PublicationEntry{Εκτύπωση και βιβλιοδεσία:}{%
+  \eng{\PrintingCompany}
+}
+
+\ifblank{\DistributorName}{}{%
+  \PublicationEntry{Διάθεση και διανομή:}{\DistributorName}
+}
+\end{minipage}
+\end{center}
 \newpage
 \pdfbookmark[0]{Περιεχόμενα}{toc}
 \begin{tikzpicture}[remember picture, overlay]
@@ -703,6 +966,9 @@ enhanced standard,
 \makeatletter
 \@starttoc{toc}
 \makeatother
+
+\newpage
+\listofaskhseis
 \mainmatter
 \pagestyle{fancy}
 \pagenumbering{arabic}
@@ -710,52 +976,56 @@ enhanced standard,
 \newpage
 \chapter{Επανάληψη από την Α' και Β' Λυκείου}
 \input{Proapaitoumena_G_Lykeioy.tex}
-\newpage
-\chapter{Θεωρία}
-\input{orismoi}
-\newpage
-\input{thewrhmata}
-\newpage
-\input{idiothtes}
-\newpage
-\input{protaseis_xwris_apod}
-\newpage
-\input{protaseis_apodeiksi}
-\newpage
+%\newpage
+%\chapter{Θεωρία}
+%\input{orismoi}
+%\newpage
+%\input{thewrhmata}
+%\newpage
+%\input{idiothtes}
+%\newpage
+%\input{protaseis_xwris_apod}
+%\newpage
+%\input{protaseis_apodeiksi}
+%\newpage
 %\input{antiparadeigmata}
 %\newpage
-\input{swsto-lathos}
-\newpage
-\chapter{Βασικές ασκήσεις}
-\input{methodoi_oria}
-\newpage
-\input{methodoi_diaforikos}
-\newpage
-\input{methodoi_oloklhrwmata}
-\newpage
-\chapter{Προβλήματα και Εφαρμογές} %να μπουν αργότερα;
-\input{provlimata} %να μπουν αργότερα;
-\newpage
-\chapter{Συχνά λάθη και παγίδες}
-\input{lathi_pagides}
-\chapter{Ερωτήσεις Θεωρίας}
-\input{Epanalipsi_G_Lykeioy_250_Smart_Sosto_Lathos}
-\newpage
-\input{Epanalipsi_G_Lykeioy_80_Pollaplis}
-\chapter{Επαναληπτικά Θέματα}
-\input{themata_A}
-\newpage
-\input{themata_B}
-\newpage
-\input{themata_C}
-\newpage
-\input{themata_D}
-\newpage
-\chapter{Ολοκληρωμένα Διαγωνίσματα Προσομοίωσης}
-\input{diagwnismata_prosomoiwsis}
-\newpage
-\input{diagwnismata_panelladikwn}
-\newpage
+%\input{swsto-lathos}
+%\newpage
+%\chapter{Βασικές ασκήσεις}
+%\input{methodoi_oria}
+%\newpage
+%\input{methodoi_diaforikos}
+%\newpage
+%\input{methodoi_oloklhrwmata}
+%\newpage
+%%\input{alytes_askhseis}
+%%\newpage
+%\chapter{Προβλήματα και Εφαρμογές} %να μπουν αργότερα;
+%\input{provlimata} %να μπουν αργότερα;
+%\newpage
+%\chapter{Συχνά λάθη και παγίδες}
+%\input{lathi_pagides}
+%\chapter{Ερωτήσεις Θεωρίας}
+%\input{Epanalipsi_G_Lykeioy_250_Smart_Sosto_Lathos}
+%\newpage
+%\input{Epanalipsi_G_Lykeioy_80_Pollaplis}
+%\chapter{Επαναληπτικά Θέματα}
+%\input{themata_A}
+%\newpage
+%\input{themata_B}
+%\newpage
+%\input{themata_C}
+%\newpage
+%\input{themata_D}
+%\newpage
+%\chapter{Ολοκληρωμένα Διαγωνίσματα Προσομοίωσης}
+%\input{diagwnismata_prosomoiwsis}
+%\newpage
+%\input{diagwnismata_panelladikwn}
+%\newpage
+
+
 %\section*{Λύσεις Θεμάτων}
 %\setcounter{thema}{0}
 %\renewenvironment{thema}[1]

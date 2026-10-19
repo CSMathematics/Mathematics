@@ -1,5 +1,5 @@
 #set heading(numbering: "1.")
-#show math.equation: set text(font: "STIX Two Math")
+#show math.equation: set text(font: "Erewhon Math")
 #show heading: set align(center)
 #show heading: set text(font: "Century Gothic", blue, 20pt)
 #set text(font: "Minion Pro")
@@ -123,3 +123,8 @@ int main() {
 }
 ```
 $ α x+β=0=> x=-β/α $
+
+$ integral.double f(x,y) d x d y $
+
+$ product_(i=1)^n x_i $
+$ sum_(i=1)^n x^n=1/(1-x) $

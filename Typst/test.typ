@@ -22,7 +22,7 @@
 ]
 #show heading.where(level: 2): set text(fill: orange)
 #set text(font: "Minion Pro", lang: "el", size: 12pt)
-#show math.equation: set text(font: "STIX Two Math")
+#show math.equation: set text(font: "Erewhon Math")
 #show link: set text(red)
 #let title = [Δοκιμαστική εργασία]
 

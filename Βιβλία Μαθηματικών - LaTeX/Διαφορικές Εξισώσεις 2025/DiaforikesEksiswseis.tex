@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper,twoside]{book}
-\usepackage[english,greek]{babel}
 %------------------ Γραμματοσειρές -------------------------------------
 %\usepackage{nimbusserif}% Βασικό font : 
 %\usepackage[T1]{fontenc}
@@ -15,7 +14,7 @@
 % Ορίζουμε τις "οικογένειες" γραμματοσειρών
 \newfontfamily\notoserif{Noto Serif}
 \newfontfamily\urwgothic{URW Gothic}
-
+\usepackage[english,greek]{babel}
 % Ορίζουμε εντολές που τις χρησιμοποιούν με το σωστό μέγεθος
 \newcommand{\kefalaio}[1]{{\notoserif\bfseries\fontsize{36}{42}\selectfont #1}}
 \newcommand{\ArKef}[1]{{\notoserif\bfseries\itshape\fontsize{72}{80}\selectfont #1}}
@@ -340,10 +339,10 @@ width=#1]}
 \usepackage{enumitem}
 \newlist{rlist}{enumerate}{3}
 \setlist[rlist]{itemsep=0mm,label=\roman*.}
-\newlist{alist}{enumerate}{3}
-\setlist[alist]{itemsep=0mm,label=\alph*.}
-\newlist{balist}{enumerate}{3}
-\setlist[balist]{itemsep=0mm,label=\bf\alph*.}
+\newlist{alist}{enumerate}{1}
+\setlist[alist]{itemsep=0mm,label=\let\textdexiakeraia\relax\alph*.}
+\newlist{balist}{enumerate}{1}
+\setlist[balist]{itemsep=0mm,label=\bf\let\textdexiakeraia\relax\alph*.}
 \newlist{Alist}{enumerate}{3}
 \setlist[Alist]{itemsep=0mm,label=\Alph*.}
 \newlist{bAlist}{enumerate}{3}
@@ -351,7 +350,6 @@ width=#1]}
 \newlist{askhseis}{enumerate}{3}
 \setlist[askhseis]{label={\Large\thesection}.\arabic*.}
 \renewcommand{\textstigma}{\textsigma\texttau}
-\renewcommand{\textdexiakeraia}{}
 % Στυλ άσκησης
 \newcounter{askhsh}[chapter]
 \renewcommand{\theaskhsh}{\bf{\textit{{\Large{\thechapter}}.\arabic{askhsh}}}}   
@@ -1151,6 +1149,20 @@ g(y)&=\int{\left(N-\int{N_x\d x}\right)\d y}=\\&=\int{\left(\sin{x}-\int{\cos{x}
 \item $\tan{y}\d x+\dfrac{x}{\cos^2{y}}\d y=0$
 \item $\left(3x^3+y^3\right)\d x+3xy^2\d y=0$
 \end{alist}
+\Askhsh 
+Να επιβεβαιωθεί ότι οι παρακάτω εξισώσεις είναι πλήρεις και στη συνέχεια να λυθούν:
+\begin{alist}
+    \item $(2x + y)\d x + (x - 2y)\d y = 0$
+    \item $(2xy + 3)\d x + (x^2 - 1)\d y = 0$
+    \item $(3x^2y + 2)\d x + (x^3 + 2y)\d y = 0$
+    \item $(2xy^2 + y)\d x + (2x^2y + x)\d y = 0$
+    \item $\left(\frac{y}{x} + 2x\right)\d x + (\ln x + 2y)\d y = 0$
+    \item $(e^x \sin y + 3x^2)\d x + (e^x \cos y + 3y^2)\d y = 0$
+    \item $(y e^{xy} + 2x)\d x + (x e^{xy} - 3y^2)\d y = 0$
+    \item $(\cos x \cos y + 2x)\d x - (\sin x \sin y - 2y)\d y = 0$
+    \item $\left( \frac{y}{x^2+y^2} + 2x \right)\d x - \left( \frac{x}{x^2+y^2} - 2y \right)\d y = 0$
+    \item $(\sin(xy) + xy \cos(xy))\d x + x^2 \cos(xy)\d y = 0$
+\end{alist}
 \Askhsh Ελέγξτε ποιες από τις παρακάτω εξισώσεις είναι πλήρεις. Για όσες δεν είναι πλήρεις, βρείτε έναν ολοκληρωτικό παράγοντα $\mu$ της μορφής $\mu(x)$ ή $\mu(y)$ καθώς και τη λύση τους.
 \begin{alist}
 \item $2y\d x+x\d y=0$
@@ -1164,7 +1176,6 @@ g(y)&=\int{\left(N-\int{N_x\d x}\right)\d y}=\\&=\int{\left(\sin{x}-\int{\cos{x}
 \item Βρείτε έναν ολοκληρωτικό παράγοντα της  εξίσωσης, της μορφής $\mu(x,y)=x^{\nu}y^{\nu}$ με $\nu\in\mathbb{N}$.
 \item Βρείτε τη γενική λύση της διαφορικής εξίσωσης.
 \end{alist}
-\Askhsh \lipsum[1]
 }
 \full{\alyta}
 \section{Ομογενείς διαφορικές εξισώσεις}
@@ -1381,6 +1392,8 @@ y=ce^{-x^2}
 \begin{equation}\label{eq:linode1:4}
 y(x)=y_0e^{-\dintt_{\!\!\!a}^{x}{p(t)}\d t}\ ,\ y(x)=e^{-\dintt_{\!\!\!a}^{x}{p(t)}\d t}\left[y_0+\int_{a}^{x}{q(t)e^{\dintt_{\!\!\!a}^{t}{p(s)}\d s}\d t}\right]
 \end{equation}
+Ο δεύτερος από αυτούς τους τύπους, για τη λύση της μη ομογενούς γραμμικής 1ης τάξης μπορεί να γραφτεί ισοδύναμα στη μορφή:
+\[y(x)=y_0e^{-\dintt_{\!\!\!a}^{x}{p(t)}\d t}+\int_{a}^{x}{q(t)e^{\dintt_{\!\!\!x}^{t}{p(s)}\d s}\d t}\]
 \begin{Paradeigma}{Μη ομογενής γραμμική εξίσωση 1ης τάξης - Π.Α.Τ.}
 Βρείτε τη λύση του παρακάτω προβλήματος αρχικών τιμών.
 \[ \ccases{y'+y=x^2\\y(0)=1} \]
@@ -1416,8 +1429,8 @@ minor tick num=4]
 \begin{align*}
 y(x)&=e^{-\dintt_{\!\!\!0}^{x}{\d t}}\left[y(0)+\int_{0}^{x}t^2e^{\dintt_{\!\!\!0}^{t}{\d s}}\d t\right]=\\&=e^{-x}\left(1+\int_{0}^{x}t^2e^t\d t\right)=\\&=e^{-x}\left[1+\left(x^2-2x+2\right)e^x-2\right]\textbf=\\&=-e^{-x}+x^2-2x+2
 \end{align*}
-\section{Εξισώσεις \eng{Bernoulli - Ricatti}}\label{sec:Bernoulli}
-Στην ενότητα αυτή θα μελετήσουμε δύο ειδικές, μη γραμμικές διαφορικές εξισώσεις 1ης τάξης, τις εξισώσεις \eng{Bernoulli} και \eng{Ricatti}. Οι ειδικές αυτές μορφές σχετίζονται άμεσα με τις γραμμικές διαφορικές εξισώσεις 1ης τάξης καθώς η μεν \eng{Ricatti} μετασχηματίζεται σε \eng{Bernoulli}, η δε \eng{Bernoulli} με τη σειρά της μετατρέπεται σε γραμμική 1ης τάξης. 
+\section{Εξισώσεις \eng{Bernoulli - Riccati}}\label{sec:Bernoulli}
+Στην ενότητα αυτή θα μελετήσουμε δύο ειδικές, μη γραμμικές διαφορικές εξισώσεις 1ης τάξης, τις εξισώσεις \eng{Bernoulli} και \eng{Riccati}. Οι ειδικές αυτές μορφές σχετίζονται άμεσα με τις γραμμικές διαφορικές εξισώσεις 1ης τάξης καθώς η μεν \eng{Riccati} μετασχηματίζεται σε \eng{Bernoulli}, η δε \eng{Bernoulli} με τη σειρά της μετατρέπεται σε γραμμική 1ης τάξης. 
 \begin{Orismos}{Διαφορική εξίσωση \eng{Bernoulli}}
 Κάθε διαφορική εξίσωση 1ης τάξης της μορφής
 \begin{equation}\label{eq:Bernoulli}
@@ -1426,7 +1439,7 @@ y'+p(x)y=q(x)y^{\sigma}(x)
 με $x\in\varDelta\subseteq\mathbb{R}$ και $\sigma\in\mathbb{R}$, ονομάζεται εξίσωση \eng{Bernoulli}.
 \end{Orismos}
 \begin{marginfigure}[0mm]
-\begin{Parathrhsh}{5.2cm}
+\begin{Parathrhsh}{5.3cm}
 Μια διαφορική εξίσωση \eng{Bernoulli} έχει τετριμμένη λύση την $y(x)=0,\ x\in\varDelta$.
 \end{Parathrhsh}
 \end{marginfigure}
@@ -1501,42 +1514,87 @@ y(x)=\frac{1}{\sqrt{cx^2-2x}}
 \begin{Paradeigma}{}
 \[y'=-\frac{y^2+e^x}{2xy}\]
 \end{Paradeigma}
-\begin{Orismos}{Διαφορική εξίσωση \eng{Ricatti}}
-\begin{equation}\label{eq:Ricatti}
+\begin{Orismos}{Διαφορική εξίσωση \eng{Riccati}}
+\begin{equation}\label{eq:Riccati}
 y'=a(x)y^2+\beta(x)y+\gamma(x)
 \end{equation}
 \end{Orismos}
-Παρατηρούμε ότι αν $\gamma(x)\equiv 0$, η \eqref{eq:Ricatti} αποτελεί διαφορική εξίσωση \eng{Bernoulli} με $\sigma=2$ ενώ για $\beta(x)\equiv 0$ έχουμε μια γραμμική διαφορική εξίσωση 1ης τάξης. Η βασική μέθοδος επίλυσης μιας διαφορικής εξίσωσης \eng{Ricatti} θέλει να γνωρίζουμε μία μερική λύση της εξίσωσης, έστω $y_1(x)$. Με τη χρήση αυτής και το μετασχηματισμό
+Παρατηρούμε ότι αν $\gamma(x)\equiv 0$, η \eqref{eq:Riccati} αποτελεί διαφορική εξίσωση \eng{Bernoulli} με $\sigma=2$ ενώ για $\beta(x)\equiv 0$ έχουμε μια γραμμική διαφορική εξίσωση 1ης τάξης. Η βασική μέθοδος επίλυσης μιας διαφορικής εξίσωσης \eng{Riccati} θέλει να γνωρίζουμε μία μερική λύση της εξίσωσης, έστω $y_1(x)$. Με τη χρήση αυτής και το μετασχηματισμό
 \[ y=y_1+w \]
-η \eqref{eq:Ricatti} μετατρέπεται σε διαφορική εξίσωση \eng{Bernoulli}. Παραγωγίζοντας έχουμε $y'=y_1'+w'$ και με αντικατάσταση παίρνουμε
+η \eqref{eq:Riccati} μετατρέπεται σε διαφορική εξίσωση \eng{Bernoulli}. Παραγωγίζοντας έχουμε $y'=y_1'+w'$ και με αντικατάσταση παίρνουμε
 \begin{gather}
 y_1'+w'=a(y_1+w)^2+\beta(y_1+w)+\gamma\Leftrightarrow\nonumber\\
 y_1'+w'=ay_1^2+2ay_1w+aw^2+\beta y_1+\beta w+\gamma\Leftrightarrow\nonumber\\
 \left(ay_1^2+\beta y+\gamma\right)+w'=aw^2+2ay_1w+\beta w+\left(ay_1^2+\beta y+\gamma\right)\Leftrightarrow\nonumber\\
-w'-\left(2ay_1+\beta\right)w=aw^2\label{eq:Ricatti:1}
+w'-\left(2ay_1+\beta\right)w=aw^2\label{eq:Riccati:1}
 \end{gather}
-Η \eng{Bernoulli} στην οποία καταλήξαμε έχει $\sigma=2$. Σύμφωνα με όσα μελετήσαμε προηγουμένως, ο μετασχηματισμός
+Η \eng{Bernoulli} στην οποία καταλήξαμε έχει $\sigma=2$ και $p(x)=-(2ay_1+\beta)$. Σύμφωνα με όσα μελετήσαμε προηγουμένως, ο μετασχηματισμός
 \[ z=w^{1-2}=\frac{1}{w} \]
-θα μετατρέψει την \eqref{eq:Ricatti:1} σε γραμμική. Έχουμε $z'=-\frac{w'}{w^2}$ άρα
+θα μετατρέψει την \eqref{eq:Riccati:1} σε γραμμική. Έχουμε $z'=-\frac{w'}{w^2}$ άρα
 \begin{gather*}
 w'-\left(2ay_1+\beta\right)w=aw^2\Leftrightarrow
 \frac{w'}{w^2}-\left(2ay_1+\beta\right)\frac{1}{w}=a\Leftrightarrow\\
 z'+\left(2ay_1+\beta\right)z=-a
 \end{gather*}
 Η τελευταία έχει γενική λύση την
-\begin{equation}\label{eq:Ricatti:solution}
+\begin{equation}\label{eq:Riccati:solution}
 z(x)=e^{-\dintt{p(x)\d x}}\left(c-\int{a(x)e^{\dintt{p(x)\d x}}\d x}\right)
 \end{equation}
-όπου $p(x)=2a(x)y_1(x)+\beta(x)$. Αντικαθιστούμε ξανά στην τελευταία σχέση $z=\frac{1}{w}=\frac{1}{y-y_1}$ και οδηγούμαστε στην γενική λύση της \eqref{eq:Ricatti}. Παρατηρούμε ότι εάν συνδυάσουμε τους δύο μετασχηματισμούς μπορούμε να μεταβούμε κατευθείαν από την εξίσωση \eng{Ricatti} στην τελική γραμμική διαφορική εξίσωση και στη γενική λύση της, μέθοδο την οποία θα ακολουθήσουμε, με τον άμεσο μετασχηματισμό 
+όπου $p(x)=2a(x)y_1(x)+\beta(x)$. Αντικαθιστούμε ξανά στην τελευταία σχέση $z=\frac{1}{w}=\frac{1}{y-y_1}$ και οδηγούμαστε στην γενική λύση της \eqref{eq:Riccati}. Παρατηρούμε ότι εάν συνδυάσουμε τους δύο μετασχηματισμούς μπορούμε να μεταβούμε κατευθείαν από την εξίσωση \eng{Riccati} στην τελική γραμμική διαφορική εξίσωση και στη γενική λύση της, μέθοδο την οποία θα ακολουθήσουμε, με τον άμεσο μετασχηματισμό 
 \[y=y_1+\frac{1}{z}\]
 παρακάμπτοντας την ενδιάμεση \eqref{eq:Bernoulli}.\\\\
-\begin{Paradeigma}{}
-\[y'=xy^2-y+e^x\]
+%TODO Riccati ----> 2ης τάξης γραμμική
+\begin{marginfigure}[-3cm]
+\begin{Shmeiwsh}{5.2cm}
+Σε επόμενο κεφάλαιο θα ασχοληθούμε ξανά με την επίλυση μιας εξίσωσης Riccati μετασχηματίζοντάς της σε γραμμική εξίσωση 2\tss{ης} τάξης. Για τη μέθοδο αυτή δεν είναι απαραίτητο να γνωρίζουμε μια μερική λύση $y_1$ της εξίσωσης.
+\end{Shmeiwsh}
+\end{marginfigure}
+\begin{Paradeigma}{Επίλυση εξίσωσης Riccati}
+\bmath{Να λύσετε την παρακάτω διαφορική εξίσωση Riccati, δεδομένης μιας μερικής λύσης $y_1$.}
+\[y'=y^2-xy+1\ \ ,\ \ y_1(x)=x\]
 \end{Paradeigma}
-Εάν όπως είδαμε θέσουμε $y=y_1+\frac{1}{z}$...\\
+Για άμεση μετατροπή της εξίσωσης Riccati σε γραμμική 1\tss{ης}  τάξης χρησιμοποιούμε το μετασχηματισμό $y=y_1+\frac{1}{z}=x+\frac{1}{z}$ από τον οποίο προκύπτει $y'=1-\frac{z'}{z^2}$. Αντικαθιστούμε στην εξίσωση και παίρνουμε
+\begin{gather}
+1-\frac{z'}{z^2}=\left(x+\frac{1}{z}\right)^2-x\left(x+\frac{1}{z}\right)+1\Rightarrow\nonumber\\
+1-\frac{z'}{z^2}=x^2+\frac{2x}{z}+\frac{1}{z^2}-x^2-\frac{x}{z}+1\Rightarrow\nonumber\\
+-z'=x^2z^2+2xz+1-x^2z^2-xz\Rightarrow\nonumber\\
+-z'=xz+1\Rightarrow z'+xz=-1\label{example:Riccati:1}
+\end{gather}
+Από τον τύπο ... η γραμμική \eqref{example:Riccati:1} έχει γενική λύση
+\begin{align*}
+z(x)&=e^{-\dintt{x\d x}}\left(c+\int{-1\cdot e^{\dintt{x\d x}}\d x}\right)=\\
+&=e^{-\frac{x^2}{2}}\left(c-\int{e^{\frac{x^2}{2}}\d x}\right)
+\end{align*}
+\vspace{10mm}
 \full{\Alyta}
 \fulltwoc{
-\Askhsh Δείξτε ότι η ομογενής διαφορική εξίσωση του παραδείγματος {\ref{par:omogeneis:1}} αποτελεί και εξίσωση \eng{Bernoulli} και στη συνέχεια βρείτε τη γενική λύση της.
+\Askhsh Δείξτε ότι η ομογενής διαφορική εξίσωση του παραδείγματος {\ref{par:omogeneis:1}} αποτελεί και εξίσωση \eng{Bernoulli} και στη συνέχεια βρείτε τη γενική λύση της.\\
+\Askhsh Να λυθούν οι παρακάτω εξισώσεις Bernoulli.
+\begin{alist}
+    \item $y' + y = y^2$
+    \item $x y' + y = x^2 y^2$
+    \item $y' - \frac{1}{x}y = x y^3$
+    \item $y' + x y = x y^3$
+    \item $y' + \frac{y}{x} = y^2 \ln x$
+    \item $3y' + y = (1-2x)y^4$
+    \item $x^2 y' + 2xy = y^3$
+    \item $y' - y \tan x = y^4 \sin x$
+    \item $y' + y = y^3e^x$
+    \item $x y' + y = y^2 x^2 \cos x$
+\end{alist}
+\Askhsh Να λυθούν οι παρακάτω εξισώσεις Riccati για τις οποίες δίνεται μια μερική λύση $y_1(x)$.
+\begin{alist}
+    \item $y' = y^2 - x^2 + 1$, με $y_1(x) = x$
+    \item $y' = y^2 - \frac{2}{x^2}$, με $y_1(x) = \frac{1}{x}$
+    \item $y' = -y^2 + xy + 1$, με $y_1(x) = x$
+    \item $y' = y^2 - 2xy + x^2 + 1$, με $y_1(x) = x$
+    \item $y' = \frac{1}{x}y^2 + \frac{1}{x}y - \frac{2}{x}$, με $y_1(x) = 1$
+    \item $y' = y^2 - y \cos x + \cos x - 1$, με $y_1(x) = 1$
+    \item $y' = y^2 + \frac{1}{x}y - \frac{8}{x^2}$, με $y_1(x) = \frac{2}{x}$
+    \item $y' = e^x y^2 - y - e^{-x}$, με $y_1(x) = e^{-x}$
+    \item $y' = \frac{1}{x^2}y^2 - \frac{1}{x}y + 1$, με $y_1(x) = x$
+    \item $y' = y^2 + 2y e^x + e^{2x} - e^x$, με $y_1(x) = -e^x$
+\end{alist}
 }
 \full{\alyta}
 \lipsum[1-2]
