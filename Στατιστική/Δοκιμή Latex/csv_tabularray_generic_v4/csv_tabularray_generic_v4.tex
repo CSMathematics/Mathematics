@@ -1,0 +1,534 @@
+% ============================================================
+% GENERIC CSV -> TABULARRAY ENGINE (v4 - Lua CSV backend)
+% Compile with LuaLaTeX.
+% No datatool dependency: avoids version-specific DTLforeach loops.
+% ============================================================
+\documentclass[a4paper,11pt]{article}
+
+\usepackage{fontspec}
+\setmainfont{Minion Pro}
+\setsansfont{Century Gothic}
+
+\usepackage{tabularray}
+\usepackage{xcolor}
+\usepackage{siunitx}
+\usepackage{expl3}
+\usepackage{xparse}
+\usepackage{luacode}
+\usepackage{geometry}
+\usepackage{hyperref}
+\geometry{margin=2.2cm}
+\hypersetup{hidelinks}
+
+% ============================================================
+% TABULARRAY STYLE (adapted from the user's style)
+% ============================================================
+\definecolor{maincolor}{HTML}{924978}
+\providecommand{\kerkissans}{\sffamily}
+\NewTblrTheme{mytabletheme}{}
+\NewTblrEnviron{mytblr}
+\SetTblrStyle{firsthead}{font=\bfseries}
+\SetTblrStyle{firstfoot}{fg=maincolor!70!black}
+\SetTblrOuter[mytblr]{theme=mytabletheme}
+\SetTblrInner[mytblr]{
+  rowspec={t{7mm}},
+  columns={c},
+  width=0.85\linewidth,
+  row{odd}={bg=maincolor!20!white,fg=black,ht=8mm},
+  row{even}={bg=maincolor!70!white,fg=black,ht=8mm},
+  hlines={white},
+  vlines={white},
+  row{1}={bg=maincolor!70!black,fg=white,font={\bfseries\kerkissans}},
+  rowhead=1,
+  hline{2}={.7mm},
+}
+
+% ============================================================
+% LUA CSV ENGINE
+% ============================================================
+\begin{luacode*}
+csvtabularray = csvtabularray or {}
+
+local function trim(s)
+  return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", ""))
+end
+
+local function normalize(s)
+  return trim(s):lower():gsub("%s+", "")
+end
+
+-- RFC-4180-style parser: quoted delimiters, escaped double quotes,
+-- CRLF/LF endings and newlines inside quoted cells are supported.
+function csvtabularray.parse(text, sep)
+  if not sep or #sep ~= 1 then
+    error("CSV separator must be exactly one character")
+  end
+  if text:sub(1,3) == "\239\187\191" then
+    text = text:sub(4) -- UTF-8 BOM
+  end
+  local rows, row, field = {}, {}, {}
+  local in_quotes = false
+  local i, n = 1, #text
+  local function end_field()
+    row[#row+1] = table.concat(field)
+    field = {}
+  end
+  local function end_row()
+    end_field()
+    local nonblank = false
+    for _, v in ipairs(row) do
+      if trim(v) ~= "" then nonblank = true; break end
+    end
+    if nonblank then rows[#rows+1] = row end
+    row, field = {}, {}
+  end
+  while i <= n do
+    local c = text:sub(i,i)
+    if in_quotes then
+      if c == '"' then
+        if text:sub(i+1,i+1) == '"' then
+          field[#field+1] = '"'; i = i + 2
+        else
+          in_quotes = false; i = i + 1
+        end
+      else
+        field[#field+1] = c; i = i + 1
+      end
+    else
+      if c == '"' and #field == 0 then
+        in_quotes = true; i = i + 1
+      elseif c == sep then
+        end_field(); i = i + 1
+      elseif c == "\r" or c == "\n" then
+        end_row()
+        if c == "\r" and text:sub(i+1,i+1) == "\n" then i = i + 2 else i = i + 1 end
+      else
+        field[#field+1] = c; i = i + 1
+      end
+    end
+  end
+  if in_quotes then error("CSV has an unclosed quoted field") end
+  if #field > 0 or #row > 0 then end_row() end
+  return rows
+end
+
+function csvtabularray.load(filename, sep, noheader)
+  local f, err = io.open(filename, "rb")
+  if not f then
+    tex.error("CSV file could not be opened: " .. tostring(filename), {tostring(err)})
+    return {}, {}, {}
+  end
+  local content = f:read("*a")
+  f:close()
+  local rows = csvtabularray.parse(content, sep)
+  if #rows == 0 then return {}, {}, {} end
+  local headers, data = {}, {}
+  if noheader then
+    local maxcols = 0
+    for _, row in ipairs(rows) do if #row > maxcols then maxcols = #row end end
+    for i=1,maxcols do headers[i] = tostring(i) end
+    data = rows
+  else
+    headers = rows[1]
+    for i=2,#rows do data[#data+1] = rows[i] end
+  end
+  local map = {}
+  for i, name in ipairs(headers) do
+    local key = normalize(name)
+    if key ~= "" and map[key] == nil then map[key] = i end
+  end
+  return headers, data, map
+end
+
+local function resolve_column(selector, headers, map)
+  selector = trim(selector)
+  local idx = tonumber(selector)
+  if idx and idx >= 1 and idx == math.floor(idx) then
+    if idx <= #headers then return idx end
+    return nil
+  end
+  return map[normalize(selector)]
+end
+
+local function split_pipe(record)
+  local out = {}
+  local start = 1
+  while true do
+    local p = record:find("|", start, true)
+    if not p then out[#out+1] = record:sub(start); break end
+    out[#out+1] = record:sub(start, p-1)
+    start = p+1
+  end
+  return out
+end
+
+local function parse_number(v, sep)
+  v = trim(v):gsub("%s+", "")
+  if v == "" then return nil end
+  -- If the CSV delimiter is not a comma, accept decimal-comma values
+  -- such as 12,5 and European grouped values such as 1.234,56.
+  if sep ~= "," and v:find(",", 1, true) then
+    v = v:gsub("%.", "")
+    v = v:gsub(",", ".")
+  end
+  v = v:gsub("^€", ""):gsub("^%$", "")
+  v = v:gsub("%%$", "")
+  return tonumber(v)
+end
+
+local function parse_filters(spec, headers, map, sep)
+  local filters = {}
+  for record in (spec or ""):gmatch("([^;]+)") do
+    local p = split_pipe(record)
+    local kind, col, op, value
+    if p[1] == "E" or p[1] == "NE" then
+      kind, col, value = p[1], p[2] or "", p[3] or ""
+    elseif p[1] == "N" then
+      kind, col, op, value = p[1], p[2] or "", p[3] or "", p[4] or ""
+    else
+      tex.error("Unknown CSV filter record", {record})
+    end
+    local idx = resolve_column(col, headers, map)
+    if not idx then tex.error("CSV filter column not found: " .. tostring(col), {"Check the header or use a column number."}) end
+    filters[#filters+1] = {kind=kind, idx=idx, op=op, value=value}
+  end
+  return filters
+end
+
+local function row_matches(row, filters, sep)
+  for _, f in ipairs(filters) do
+    local actual = trim(row[f.idx] or "")
+    if f.kind == "E" then
+      if actual ~= f.value then return false end
+    elseif f.kind == "NE" then
+      if actual == f.value then return false end
+    elseif f.kind == "N" then
+      local a, b = parse_number(actual, sep), parse_number(f.value, sep)
+      if a == nil or b == nil then return false end
+      local ok = false
+      if f.op == ">" then ok = a > b
+      elseif f.op == "<" then ok = a < b
+      elseif f.op == "=" then ok = a == b
+      elseif f.op == ">=" then ok = a >= b
+      elseif f.op == "<=" then ok = a <= b
+      elseif f.op == "!=" then ok = a ~= b
+      else tex.error("Unknown numeric operator: " .. tostring(f.op)) end
+      if not ok then return false end
+    end
+  end
+  return true
+end
+
+local function split_columns(spec)
+  local out, buf = {}, {}
+  local depth, quoted = 0, false
+  local i = 1
+  while i <= #spec do
+    local c = spec:sub(i,i)
+    if c == '"' then
+      quoted = not quoted; buf[#buf+1] = c
+    elseif not quoted and c == "{" then
+      depth = depth + 1; buf[#buf+1] = c
+    elseif not quoted and c == "}" then
+      depth = math.max(0, depth-1); buf[#buf+1] = c
+    elseif not quoted and depth == 0 and c == "," then
+      out[#out+1] = trim(table.concat(buf)); buf = {}
+    else
+      buf[#buf+1] = c
+    end
+    i = i + 1
+  end
+  if #buf > 0 then out[#out+1] = trim(table.concat(buf)) end
+  for i, item in ipairs(out) do
+    item = trim(item)
+    if item:sub(1,1) == "{" and item:sub(-1) == "}" then item = item:sub(2,-2) end
+    if item:sub(1,1) == '"' and item:sub(-1) == '"' then item = item:sub(2,-2):gsub('""','"') end
+    out[i] = trim(item)
+  end
+  return out
+end
+
+local function tex_escape(s)
+  local replacements = {
+    ["\\"]="\\textbackslash{}", ["{"]="\\{", ["}"]="\\}",
+    ["#"]="\\#", ["$"]="\\$", ["%"]="\\%", ["&"]="\\&",
+    ["_"]="\\_", ["^"]="\\textasciicircum{}", ["~"]="\\textasciitilde{}"
+  }
+  s = tostring(s or "")
+  return (s:gsub(".", function(c) return replacements[c] or c end))
+end
+
+local function number_string(n)
+  local s = string.format("%.8f", n)
+  s = s:gsub("0+$", ""):gsub("%.$", "")
+  if s == "" or s == "-0" then s = "0" end
+  return s
+end
+
+local function emit(s)
+  tex.sprint(s)
+end
+
+function csvtabularray.render(filename, colspec, column_spec, filter_spec, sep, noheader)
+  local headers, rows, map = csvtabularray.load(filename, sep, noheader)
+  local selected = split_columns(column_spec)
+  local filters = parse_filters(filter_spec, headers, map, sep)
+  local indices = {}
+  for _, sel in ipairs(selected) do
+    local idx = resolve_column(sel, headers, map)
+    if not idx then tex.error("CSV display column not found: " .. tostring(sel), {"Use an exact header name or a column number."}); idx = 1 end
+    indices[#indices+1] = idx
+  end
+  local lines = {"\\begin{mytblr}{" .. colspec .. "}"}
+  local head = {}
+  for j, idx in ipairs(indices) do
+    local label = headers[idx] or tostring(idx)
+    head[j] = tex_escape(label)
+  end
+  lines[#lines+1] = table.concat(head, " & ") .. " \\\\"
+  for _, row in ipairs(rows) do
+    if row_matches(row, filters, sep) then
+      local cells = {}
+      for j, idx in ipairs(indices) do cells[j] = tex_escape(row[idx] or "") end
+      lines[#lines+1] = table.concat(cells, " & ") .. " \\\\"
+    end
+  end
+  lines[#lines+1] = "\\end{mytblr}"
+  emit(table.concat(lines, "\n"))
+end
+
+local function iterate_values(filename, column_spec, filter_spec, sep, noheader)
+  local headers, rows, map = csvtabularray.load(filename, sep, noheader)
+  local idx = resolve_column(column_spec, headers, map)
+  if not idx then tex.error("CSV statistics column not found: " .. tostring(column_spec), {"Use an exact header name or a column number."}); return {} end
+  local filters = parse_filters(filter_spec, headers, map, sep)
+  local values = {}
+  for _, row in ipairs(rows) do
+    if row_matches(row, filters, sep) then
+      local n = parse_number(row[idx] or "", sep)
+      if n ~= nil then values[#values+1] = n end
+    end
+  end
+  return values
+end
+
+function csvtabularray.count(filename, filter_spec, sep, noheader)
+  local headers, rows, map = csvtabularray.load(filename, sep, noheader)
+  local filters = parse_filters(filter_spec, headers, map, sep)
+  local count = 0
+  for _, row in ipairs(rows) do if row_matches(row, filters, sep) then count = count + 1 end end
+  emit(tostring(count))
+end
+
+function csvtabularray.sum(filename, column_spec, filter_spec, sep, noheader)
+  local values = iterate_values(filename, column_spec, filter_spec, sep, noheader)
+  local total = 0
+  for _, v in ipairs(values) do total = total + v end
+  emit("\\num{" .. number_string(total) .. "}")
+end
+
+function csvtabularray.mean(filename, column_spec, filter_spec, sep, noheader)
+  local values = iterate_values(filename, column_spec, filter_spec, sep, noheader)
+  local total = 0
+  for _, v in ipairs(values) do total = total + v end
+  local avg = (#values > 0) and total/#values or 0
+  emit("\\num{" .. number_string(avg) .. "}")
+end
+
+function csvtabularray.percentof(filename, numerator_col, denominator_col, filter_spec, sep, noheader)
+  local headers, rows, map = csvtabularray.load(filename, sep, noheader)
+  local ni, di = resolve_column(numerator_col, headers, map), resolve_column(denominator_col, headers, map)
+  if not ni then tex.error("CSV numerator column not found: " .. tostring(numerator_col)) end
+  if not di then tex.error("CSV denominator column not found: " .. tostring(denominator_col)) end
+  local filters = parse_filters(filter_spec, headers, map, sep)
+  local numerator, denominator = 0, 0
+  for _, row in ipairs(rows) do
+    if row_matches(row, filters, sep) then
+      numerator = numerator + (parse_number(row[ni] or "", sep) or 0)
+      denominator = denominator + (parse_number(row[di] or "", sep) or 0)
+    end
+  end
+  local pct = (denominator ~= 0) and (100*numerator/denominator) or 0
+  emit("\\num[group-digits=false]{" .. number_string(pct) .. "}\\,\\%")
+end
+\end{luacode*}
+
+% ============================================================
+% LaTeX interface / filter builder
+% ============================================================
+\ExplSyntaxOn
+\tl_new:N \l_csv_filter_spec_tl
+\tl_new:N \l_csv_separator_tl
+\bool_new:N \l_csv_noheader_bool
+
+\keys_define:nn { csv/options }
+{
+  separator .tl_set:N = \l_csv_separator_tl,
+  tab .code:n = { \tl_set:Nx \l_csv_separator_tl { \char_generate:nn {9}{12} } },
+  noheader .bool_set:N = \l_csv_noheader_bool,
+}
+
+\cs_new_protected:Npn \csv_reset_options:n #1
+{
+  \tl_set:Nn \l_csv_separator_tl {,}
+  \bool_set_false:N \l_csv_noheader_bool
+  \keys_set:nn { csv/options } {#1}
+}
+
+\cs_new_protected:Npn \csv_reset_filters:n #1
+{
+  \tl_clear:N \l_csv_filter_spec_tl
+  #1
+}
+
+\cs_new_protected:Npn \csv_add_text_filter:nnn #1#2#3
+{
+  \tl_put_right:Nx \l_csv_filter_spec_tl
+    { #1 | \tl_to_str:n {#2} | \tl_to_str:n {#3} ; }
+}
+
+\NewDocumentCommand{\CSVRequireEquals}{mm}
+  { \csv_add_text_filter:nnn {E}{#1}{#2} }
+\NewDocumentCommand{\CSVRequireNotEquals}{mm}
+  { \csv_add_text_filter:nnn {NE}{#1}{#2} }
+\NewDocumentCommand{\CSVRequireNumber}{mmm}
+  {
+    \tl_put_right:Nx \l_csv_filter_spec_tl
+      { N | \tl_to_str:n {#1} | \tl_to_str:n {#2} | \tl_to_str:n {#3} ; }
+  }
+
+% \CSVTable[options]{file.csv}{column spec}{selected columns}{filter commands}
+\NewDocumentCommand{\CSVTable}{O{}mmmm}
+{
+  \group_begin:
+  \csv_reset_options:n {#1}
+  \csv_reset_filters:n {#5}
+  \directlua{
+    csvtabularray.render(
+      "\luaescapestring{#2}",
+      "\luaescapestring{#3}",
+      "\luaescapestring{#4}",
+      "\luaescapestring{\l_csv_filter_spec_tl}",
+      "\luaescapestring{\l_csv_separator_tl}",
+      \bool_if:NTF \l_csv_noheader_bool {true}{false}
+    )
+  }
+  \group_end:
+}
+
+% \CSVCount[options]{file.csv}{filter commands}
+\NewDocumentCommand{\CSVCount}{O{}mm}
+{
+  \group_begin:
+  \csv_reset_options:n {#1}
+  \csv_reset_filters:n {#3}
+  \directlua{
+    csvtabularray.count(
+      "\luaescapestring{#2}",
+      "\luaescapestring{\l_csv_filter_spec_tl}",
+      "\luaescapestring{\l_csv_separator_tl}",
+      \bool_if:NTF \l_csv_noheader_bool {true}{false}
+    )
+  }
+  \group_end:
+}
+
+% \CSVSum[options]{file.csv}{column}{filter commands}
+\NewDocumentCommand{\CSVSum}{O{}mmm}
+{
+  \group_begin:
+  \csv_reset_options:n {#1}
+  \csv_reset_filters:n {#4}
+  \directlua{
+    csvtabularray.sum(
+      "\luaescapestring{#2}",
+      "\luaescapestring{#3}",
+      "\luaescapestring{\l_csv_filter_spec_tl}",
+      "\luaescapestring{\l_csv_separator_tl}",
+      \bool_if:NTF \l_csv_noheader_bool {true}{false}
+    )
+  }
+  \group_end:
+}
+
+% \CSVMean[options]{file.csv}{column}{filter commands}
+\NewDocumentCommand{\CSVMean}{O{}mmm}
+{
+  \group_begin:
+  \csv_reset_options:n {#1}
+  \csv_reset_filters:n {#4}
+  \directlua{
+    csvtabularray.mean(
+      "\luaescapestring{#2}",
+      "\luaescapestring{#3}",
+      "\luaescapestring{\l_csv_filter_spec_tl}",
+      "\luaescapestring{\l_csv_separator_tl}",
+      \bool_if:NTF \l_csv_noheader_bool {true}{false}
+    )
+  }
+  \group_end:
+}
+
+% \CSVPercentOf[options]{file.csv}{numerator column}{denominator column}{filter}
+\NewDocumentCommand{\CSVPercentOf}{O{}mmmm}
+{
+  \group_begin:
+  \csv_reset_options:n {#1}
+  \csv_reset_filters:n {#5}
+  \directlua{
+    csvtabularray.percentof(
+      "\luaescapestring{#2}",
+      "\luaescapestring{#3}",
+      "\luaescapestring{#4}",
+      "\luaescapestring{\l_csv_filter_spec_tl}",
+      "\luaescapestring{\l_csv_separator_tl}",
+      \bool_if:NTF \l_csv_noheader_bool {true}{false}
+    )
+  }
+  \group_end:
+}
+
+\NewDocumentCommand{\CSVPercent}{mm}
+  { \num{\fp_eval:n{100*(#1)/(#2)}}\,\% }
+\ExplSyntaxOff
+
+% ============================================================
+% EXAMPLE
+% ============================================================
+\begin{document}
+\section*{Generic CSV example (v4)}
+
+\begin{table}[ht]
+\centering
+\caption{Όλες οι εγγραφές}
+\CSVTable
+  {general_csv_test.csv}
+  {lcr}
+  {Country,Year,{Rice Production}}
+  {}
+\end{table}
+
+\bigskip
+
+\begin{table}[ht]
+\centering
+\caption{Μόνο Ελλάδα}
+\CSVTable{test.csv}{lrr}
+{{Country},{Year},{Production}}
+{\CSVRequireNumber{Production}{>=}{20000}}
+\end{table}
+
+\bigskip
+
+Πλήθος εγγραφών για Ελλάδα: \CSVCount{general_csv_test.csv}{\CSVRequireEquals{Country}{Greece}}
+
+\medskip
+Άθροισμα παραγωγής για Ελλάδα: \CSVSum{general_csv_test.csv}{Rice Production}{\CSVRequireEquals{Country}{Greece}}
+
+\medskip
+Μέση παραγωγή για Ελλάδα: \CSVMean{general_csv_test.csv}{Rice Production}{\CSVRequireEquals{Country}{Greece}}
+
+\medskip
+Παραγωγή ως ποσοστό πληθυσμού: \CSVPercentOf{general_csv_test.csv}{Rice Production}{Population}{\CSVRequireEquals{Country}{Greece}}
+
+\end{document}

@@ -1,0 +1,490 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[a4paper,margin=2.0cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Minion Pro}
+\setsansfont{Century Gothic}
+
+
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs,array,tabularx,longtable,multirow}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{setspace}
+\usepackage{parskip}
+\let\myBbbk\Bbbk
+\let\Bbbk\relax
+\usepackage[curlybraces,amsbb,mtphrb]{mtpro2}
+\definecolor{primary}{HTML}{23395B}
+\definecolor{secondary}{HTML}{406E8E}
+\definecolor{accent}{HTML}{D97706}
+\definecolor{success}{HTML}{2F855A}
+\definecolor{danger}{HTML}{C0392B}
+\definecolor{softblue}{HTML}{EEF4F8}
+\definecolor{softorange}{HTML}{FFF5E8}
+\definecolor{softgreen}{HTML}{EDF8F2}
+\definecolor{softred}{HTML}{FDEEEE}
+\definecolor{softgray}{HTML}{F5F6F7}
+
+\hypersetup{colorlinks=true,linkcolor=primary,urlcolor=secondary}
+\setstretch{1.08}
+\setlist[itemize]{itemsep=2pt,topsep=4pt,leftmargin=1.5em}
+\setlist[enumerate]{itemsep=2pt,topsep=4pt,leftmargin=1.7em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\textsf{MATH EXAM KIT}}
+\rhead{\textsf{Design Specification}}
+\cfoot{\thepage}
+
+\titleformat{\section}{\Large\bfseries\color{primary}}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\color{secondary}}{}{0pt}{}
+
+\newtcolorbox{keybox}[1][]
+{enhanced,breakable,colback=softblue,colframe=primary,boxrule=0.8pt,arc=3mm,
+  title={\faBookmark\ #1},fonttitle=\bfseries,coltitle=primary}
+\newtcolorbox{principlebox}[1][]
+{enhanced,breakable,colback=softorange,colframe=accent,boxrule=0.8pt,arc=3mm,
+  title={\faLightbulb\ #1},fonttitle=\bfseries,coltitle=accent}
+\newtcolorbox{successbox}[1][]
+{enhanced,breakable,colback=softgreen,colframe=success,boxrule=0.8pt,arc=3mm,
+  title={\faCheckCircle\ #1},fonttitle=\bfseries,coltitle=success}
+\newtcolorbox{warningbox}[1][]
+{enhanced,breakable,colback=softred,colframe=danger,boxrule=0.8pt,arc=3mm,
+  title={\faExclamationTriangle\ #1},fonttitle=\bfseries,coltitle=danger}
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{1.4cm}
+{\Huge\bfseries\color{primary} MATH EXAM KIT\par}
+\vspace{0.35cm}
+{\LARGE\bfseries Συμπυκνωμένη Αρχιτεκτονική\par}
+\vspace{0.6cm}
+{\large Σχεδιαστικές οδηγίες για ένα απλό, στοχευμένο και αποτελεσματικό σύστημα προετοιμασίας μαθητών για σχολικά διαγωνίσματα Μαθηματικών\par}
+\vspace{1.4cm}
+\begin{tikzpicture}[node distance=0.6cm,>=Latex]
+\node[draw=primary,fill=softblue,rounded corners=5pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\bfseries] (s) {01\\START HERE};
+\node[draw=primary,fill=softblue,rounded corners=5pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\bfseries,right=of s] (c) {02\\CORE};
+\node[draw=primary,fill=softblue,rounded corners=5pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\bfseries,right=of c] (m) {03\\METHODS};
+\node[draw=primary,fill=softblue,rounded corners=5pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\bfseries,right=of m] (p) {04\\PRACTICE};
+\node[draw=primary,fill=softblue,rounded corners=5pt,minimum width=3.0cm,minimum height=1.0cm,align=center,font=\bfseries,right=of p] (t) {05\\TEST};
+\draw[->,thick,secondary] (s)--(c);
+\draw[->,thick,secondary] (c)--(m);
+\draw[->,thick,secondary] (m)--(p);
+\draw[->,thick,secondary] (p)--(t);
+\end{tikzpicture}
+\vfill
+\begin{keybox}[Κεντρική ιδέα]
+Το Math Exam Kit δεν σχεδιάζεται ως συλλογή πολλών φυλλαδίων. Σχεδιάζεται ως μία \textbf{σαφής μαθησιακή διαδρομή}. Ο μαθητής πρέπει να καταλαβαίνει αμέσως τι κάνει τώρα, τι ακολουθεί και πότε θεωρείται έτοιμος.
+\end{keybox}
+\vspace{0.4cm}
+{\small Έγγραφο σχεδιασμού — χωρίς ακόμη παράδειγμα συγκεκριμένου κεφαλαίου}
+\end{center}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Στόχος του νέου μοντέλου}
+
+Η προηγούμενη εκδοχή του kit περιείχε πολλά ανεξάρτητα εργαλεία: θεωρία, τύπους, flashcards, μεθοδολογίες, λυμένα παραδείγματα, τράπεζα ασκήσεων, mini test, mock test, φύλλο λαθών, checklist και οδηγίες ημέρας διαγωνίσματος. Όλα είναι χρήσιμα, αλλά η παράλληλη παρουσία τους δημιουργεί ένα νέο πρόβλημα: ο μαθητής μπορεί να μην ξέρει \emph{τι να χρησιμοποιήσει και πότε}.
+
+Η νέα αρχιτεκτονική λύνει το πρόβλημα όχι αφαιρώντας την παιδαγωγική λειτουργία των εργαλείων, αλλά \textbf{συγχωνεύοντας πολλές λειτουργίες μέσα στις ίδιες σελίδες}.
+
+\begin{principlebox}[Βασικός κανόνας σχεδιασμού]
+\textbf{Λιγότερα αντικείμενα για τον μαθητή — περισσότερη παιδαγωγική πληροφορία μέσα σε κάθε αντικείμενο.}
+\end{principlebox}
+
+Το kit πρέπει να δίνει στον μαθητή μία απλή αλληλουχία:
+
+\begin{center}
+\Large\bfseries
+Ξεκινώ $\rightarrow$ Θυμάμαι $\rightarrow$ Μαθαίνω πώς λύνω $\rightarrow$ Εξασκούμαι $\rightarrow$ Ελέγχομαι $\rightarrow$ Διορθώνω
+\end{center}
+
+και να οδηγεί τελικά στο ερώτημα:
+
+\begin{successbox}[Το τελικό ερώτημα]
+\centering
+\Large\bfseries «Είμαι έτοιμος για το διαγώνισμα;»
+\end{successbox}
+
+\section{Η νέα αρχιτεκτονική: 5 βασικές ενότητες}
+
+Το τελικό kit αποτελείται από πέντε βασικές ενότητες. Ιδανικά, ο μαθητής τις αντιλαμβάνεται ως \textbf{ένα ενιαίο βιβλιαράκι ή ένα ενιαίο ψηφιακό αρχείο} με πέντε tabs και όχι ως δεκαπέντε διαφορετικά έγγραφα.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.1cm} X p{2.3cm}}
+\toprule
+Ενότητα & Βασικό ερώτημα του μαθητή & Στόχος \\
+\midrule
+01 START HERE & Τι πρέπει να κάνω τώρα; & Προσανατολισμός \\
+02 CORE & Τι πρέπει να ξέρω; & Ανάκληση γνώσεων \\
+03 METHODS & Πώς λύνεται; & Διαδικασία επίλυσης \\
+04 PRACTICE & Μπορώ να το κάνω μόνος μου; & Εξάσκηση \\
+05 TEST & Είμαι έτοιμος; & Αυτοέλεγχος \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{01 — START HERE}
+
+\subsection{Σκοπός}
+Η πρώτη σελίδα πρέπει να είναι η πιο απλή σε ολόκληρο το kit. Δεν διδάσκει ύλη. Δίνει \textbf{οδηγίες χρήσης} και μειώνει το άγχος της επιλογής.
+
+\subsection{Τι συγχωνεύεται εδώ}
+\begin{itemize}
+  \item Οδηγός έκτακτης προετοιμασίας.
+  \item Checklist εξεταστέας ύλης.
+  \item Smart Targeting / αυτοδιάγνωση.
+  \item Βασικές οδηγίες για την ημέρα του διαγωνίσματος.
+\end{itemize}
+
+\subsection{Τι πρέπει να περιέχει}
+
+\begin{enumerate}
+  \item \textbf{Τι χρόνο έχω;} — διαδρομή 20\textquotesingle, 45\textquotesingle\ και 90+\textquotesingle.
+  \item \textbf{Τι ξέρω;} — γρήγορη αυτοαξιολόγηση με πράσινο / κίτρινο / κόκκινο.
+  \item \textbf{Από πού ξεκινώ;} — σαφής παραπομπή στις επόμενες ενότητες.
+\end{enumerate}
+
+\begin{keybox}[Παράδειγμα λογικής ροής]
+\textbf{20\textquotesingle:} CORE $\rightarrow$ 2 βασικές ασκήσεις.\\
+\textbf{45\textquotesingle:} CORE $\rightarrow$ METHODS $\rightarrow$ βασικό PRACTICE.\\
+\textbf{90+\textquotesingle:} ολόκληρη η διαδρομή $\rightarrow$ TEST.
+\end{keybox}
+
+\subsection{Κανόνας UX}
+Ο μαθητής πρέπει να μπορεί να ανοίξει το kit και μέσα σε \textbf{30 δευτερόλεπτα} να καταλάβει τι πρέπει να κάνει.
+
+\section{02 — CORE}
+
+\subsection{Σκοπός}
+Το CORE αντικαθιστά τα ξεχωριστά Theory Notes, Formula Sheet και Flashcards. Είναι το \textbf{συμπυκνωμένο κέντρο γνώσης} του κεφαλαίου.
+
+\subsection{Εσωτερική μικροδομή}
+Κάθε βασική έννοια πρέπει να ακολουθεί το ίδιο μοτίβο:
+
+\begin{enumerate}
+  \item \textbf{ΤΙ ΠΡΕΠΕΙ ΝΑ ΞΕΡΩ} — ορισμός, τύπος, βασικό αποτέλεσμα.
+  \item \textbf{ΤΙ ΠΡΕΠΕΙ ΝΑ ΘΥΜΑΜΑΙ} — μία ή δύο ουσιαστικές παρατηρήσεις.
+  \item \textbf{\faExclamationTriangle\ ΠΡΟΣΟΧΗ} — συνηθισμένη παγίδα ή λάθος.
+  \item \textbf{\faCheck\ ΕΛΕΓΧΟΣ} — μία σύντομη ερώτηση αυτοελέγχου.
+\end{enumerate}
+
+\begin{principlebox}[Στόχος συμπύκνωσης]
+Η θεωρία πρέπει να είναι αρκετή για επανάληψη πριν από διαγώνισμα, αλλά όχι τόσο εκτενής ώστε να μετατραπεί σε νέο σχολικό βοήθημα.
+\end{principlebox}
+
+\subsection{Τι δεν κρατάμε ως ξεχωριστό αρχείο}
+Οι flashcards γίνονται \textbf{Flash Questions} μέσα στο ίδιο το CORE. Οι τύποι δεν αποσπώνται σε δεύτερο φυλλάδιο· επισημαίνονται οπτικά μέσα στη ροή της θεωρίας.
+
+\section{03 — METHODS}
+
+\subsection{Σκοπός}
+Αυτή είναι η πιο σημαντική παιδαγωγική ενότητα. Δεν αρκεί ο μαθητής να θυμάται έναν τύπο· πρέπει να μπορεί να αναγνωρίσει \textbf{τι είδους άσκηση έχει μπροστά του} και ποια βήματα θα ακολουθήσει.
+
+\subsection{Τι συγχωνεύεται εδώ}
+\begin{itemize}
+  \item Method Sheets.
+  \item Solved Examples.
+  \item Βασικά σχόλια για λάθη.
+  \item Μία μικρή άσκηση άμεσης εφαρμογής.
+\end{itemize}
+
+\subsection{Πρότυπο Method Card}
+Κάθε βασικός τύπος άσκησης αποδίδεται σε μία ή περισσότερες σελίδες με σταθερή δομή:
+
+\begin{keybox}[Πρότυπο]
+\textbf{ΤΥΠΟΣ ΑΣΚΗΣΗΣ}\\[2pt]
+\textbf{\faSearch\ ΠΩΣ ΤΗΝ ΑΝΑΓΝΩΡΙΖΩ}\\
+Ποια στοιχεία της εκφώνησης δείχνουν ότι πρόκειται για αυτή την κατηγορία;\\[4pt]
+\textbf{\faListOl\ ΒΗΜΑΤΑ}\\
+1. ... \quad 2. ... \quad 3. ...\\[4pt]
+\textbf{\faPen\ ΛΥΜΕΝΟ ΠΑΡΑΔΕΙΓΜΑ}\\
+Ένα πλήρες, αντιπροσωπευτικό παράδειγμα.\\[4pt]
+\textbf{\faExclamationTriangle\ ΣΥΝΗΘΙΣΜΕΝΟ ΛΑΘΟΣ}\\
+Μία κρίσιμη παγίδα.\\[4pt]
+\textbf{\faDumbbell\ ΔΟΚΙΜΑΣΕ ΤΟ}\\
+Μία σύντομη άσκηση ίδιας ιδέας.
+\end{keybox}
+
+\begin{warningbox}[Κανόνας ποιότητας]
+Δεν χρειάζεται μία Method Card για κάθε μικροπαραλλαγή άσκησης. Μία καλή Method Card πρέπει να καλύπτει μία \textbf{πραγματική κατηγορία σκέψης} και όχι απλώς μία διαφορετική εκφώνηση.
+\end{warningbox}
+
+\section{04 — PRACTICE}
+
+\subsection{Σκοπός}
+Η εξάσκηση πρέπει να απαντά στο ερώτημα: \textbf{«Μπορώ να εφαρμόσω αυτό που μόλις έμαθα χωρίς βοήθεια;»}
+
+\subsection{Τι συγχωνεύεται εδώ}
+\begin{itemize}
+  \item Exercise Bank.
+  \item Find the Mistake.
+  \item Hints.
+  \item Άμεσες απαντήσεις / μικρές υποδείξεις.
+  \item Quick Check / Mini Test.
+\end{itemize}
+
+\subsection{Προτεινόμενη διάταξη}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{p{2.8cm} X p{2.4cm}}
+\toprule
+\textbf{Επίπεδο} & \textbf{Ρόλος} & \textbf{Ενδεικτικός αριθμός} \\
+\midrule
+\faCheckCircle\ Level 1 & Βασικές εφαρμογές, έλεγχος θεμελιωδών δεξιοτήτων & 4--5 \\
+\faBullseye\ Level 2 & Τυπικές ασκήσεις διαγωνίσματος & 4--5 \\
+\faRocket\ Level 3 & Συνδυαστικές / απαιτητικές ασκήσεις & 2--3 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Μετά από κάθε μικρή ομάδα ασκήσεων μπορεί να εμφανίζεται ένα μικρό πλαίσιο:
+
+\begin{warningbox}[COMMON TRAP]
+Παρουσιάζεται ένα χαρακτηριστικό λάθος που συναντάται σε αυτό το είδος άσκησης και μία πρόταση διόρθωσης.
+\end{warningbox}
+
+\subsection{Hints και λύσεις}
+Οι υποδείξεις δεν χρειάζεται να αποτελούν ξεχωριστό φυλλάδιο. Μπορούν να υπάρχουν ως:
+\begin{itemize}
+  \item σύντομη ένδειξη μέσα στο Practice,
+  \item ξεχωριστή ενότητα λύσεων στο τέλος του ίδιου αρχείου ή σε δεύτερο αρχείο,
+  \item ψηφιακά ως διαδοχικά επίπεδα βοήθειας.
+\end{itemize}
+
+\section{05 — TEST}
+
+\subsection{Σκοπός}
+Το TEST είναι το σημείο όπου η προετοιμασία μετατρέπεται σε τελική απόφαση: \textbf{είμαι έτοιμος ή πρέπει να ξαναδώ συγκεκριμένο σημείο;}
+
+\subsection{Δομή}
+
+\begin{enumerate}
+  \item \textbf{Quick Check} — 5--6 σύντομες ερωτήσεις.
+  \item \textbf{Mock Test} — πλήρες διαγώνισμα προσομοίωσης.
+  \item \textbf{My Mistakes} — σύντομη καταγραφή των προσωπικών λαθών.
+  \item \textbf{Exam Day Card} — μισή ή μία σελίδα με τον τελικό έλεγχο πριν την παράδοση.
+\end{enumerate}
+
+\subsection{Το My Mistakes δεν είναι άλλο ένα worksheet}
+Πρέπει να είναι ένα \textbf{εργαλείο επαναστόχευσης}. Η βασική λογική είναι:
+
+\begin{center}
+\textbf{Λάθος} $\rightarrow$ \textbf{Αιτία} $\rightarrow$ \textbf{Τι θυμάμαι από εδώ και πέρα}
+\end{center}
+
+\begin{keybox}[Προτεινόμενο μικρό πρότυπο]
+\begin{tabular}{p{2.2cm}p{5.0cm}p{5.5cm}}
+\textbf{Άσκηση} & \textbf{Τι έκανα λάθος;} & \textbf{Τι πρέπει να θυμάμαι;}\\\hline
+Β2 & ... & ...\\
+Γ1 & ... & ...
+\end{tabular}
+\end{keybox}
+
+\section{Η λογική της μίας ενιαίας διαδρομής}
+
+Το kit πρέπει να λειτουργεί σαν οδηγός και όχι σαν βιβλιοθήκη.
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.5cm and 0.45cm,>=Latex]
+\node[draw=primary,fill=softblue,rounded corners,minimum width=3.0cm,minimum height=1.1cm,align=center] (a) {\faCompass\\START HERE};
+\node[draw=primary,fill=softblue,rounded corners,minimum width=3.0cm,minimum height=1.1cm,align=center,right=of a] (b) {\faBrain\\CORE};
+\node[draw=primary,fill=softblue,rounded corners,minimum width=3.0cm,minimum height=1.1cm,align=center,right=of b] (c) {\faRoute\\METHODS};
+\node[draw=primary,fill=softblue,rounded corners,minimum width=3.0cm,minimum height=1.1cm,align=center,right=of c] (d) {\faDumbbell\\PRACTICE};
+\node[draw=primary,fill=softblue,rounded corners,minimum width=3.0cm,minimum height=1.1cm,align=center,right=of d] (e) {\faFlagCheckered\\TEST};
+\draw[->,thick,secondary] (a)--(b);
+\draw[->,thick,secondary] (b)--(c);
+\draw[->,thick,secondary] (c)--(d);
+\draw[->,thick,secondary] (d)--(e);
+\end{tikzpicture}
+\end{center}
+
+Για τον μαθητή η διαδρομή πρέπει να είναι σχεδόν γραμμική. Οι εσωτερικές επιστροφές επιτρέπονται, αλλά πρέπει να είναι \textbf{καθοδηγούμενες}: π.χ. «Ξαναδές Method Card 3» αντί «δες ξανά τη θεωρία».
+
+\section{Από τα παλιά έγγραφα στα νέα}
+
+\renewcommand{\arraystretch}{1.32}
+\begin{longtable}{p{5.0cm} p{7.7cm}}
+\toprule
+\textbf{Παλιά στοιχεία} & \textbf{Νέα θέση}\\
+\midrule
+Οδηγός προετοιμασίας, checklist, Smart Targeting & START HERE \\
+Theory, Formula Sheet, Flashcards & CORE \\
+Method Sheets, Solved Examples & METHODS \\
+Exercise Bank, Find the Mistake, Hints & PRACTICE \\
+Mini Test & PRACTICE / Quick Check \\
+Mock Test, My Mistakes, Exam Day & TEST \\
+\bottomrule
+\end{longtable}
+
+\begin{successbox}[Τι κερδίζουμε]
+Η παιδαγωγική λειτουργία των αρχικών στοιχείων παραμένει, αλλά ο μαθητής χρειάζεται να θυμάται μόνο πέντε μεγάλα βήματα.
+\end{successbox}
+
+\section{Αρχές σχεδιασμού σελίδων}
+
+Για να μη μετατραπεί ξανά το kit σε «μικρό βιβλίο», κάθε σελίδα πρέπει να υπηρετεί έναν σαφή σκοπό.
+
+\begin{enumerate}
+  \item \textbf{Μία κύρια ιδέα ανά σελίδα ή δισέλιδο.}
+  \item \textbf{Σταθερή οπτική γλώσσα.} Ίδιες θέσεις για τύπο, παράδειγμα, παγίδα, έλεγχο.
+  \item \textbf{Ευδιάκριτη πληροφοριακή ιεραρχία.} Ο μαθητής να βλέπει πρώτα τίτλο, μετά βασικό αποτέλεσμα, μετά εξήγηση.
+  \item \textbf{Σύντομα blocks.} Όχι συνεχές πυκνό κείμενο.
+  \item \textbf{Στοχευμένη χρωματική κωδικοποίηση.} Ένα χρώμα για γνώση, ένα για προσοχή, ένα για έλεγχο.
+  \item \textbf{Χρήση εικονιδίων με συνέπεια.} Τα εικονίδια της \texttt{fontawesome5} να λειτουργούν ως σταθερά νοηματικά σήματα και όχι ως διακοσμητικά.
+\end{enumerate}
+
+\subsection{Προτεινόμενο λεξιλόγιο εικονιδίων}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{>{\centering\arraybackslash}p{1.4cm} p{4.2cm} p{6.4cm}}
+\toprule
+\textbf{Icon} & \textbf{Σημασία} & \textbf{Χρήση} \\
+\midrule
+\faBrain & CORE & βασική γνώση / θεωρία \\
+\faLightbulb & Idea & χρήσιμη παρατήρηση \\
+\faExclamationTriangle & Warning & παγίδα / συνηθισμένο λάθος \\
+\faCheckCircle & Check & αυτοέλεγχος / ολοκλήρωση \\
+\faSearch & Identify & αναγνώριση τύπου άσκησης \\
+\faListOl & Method & βήματα λύσης \\
+\faDumbbell & Practice & εξάσκηση \\
+\faFlagCheckered & Test & τελικός έλεγχος \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Προτεινόμενη έκταση}
+
+Η έκταση δεν πρέπει να ορίζεται από την ανάγκη «να χωρέσουν όλα». Ο στόχος είναι να χωρέσει \textbf{ό,τι χρειάζεται ο μαθητής για μία αποτελεσματική προετοιμασία}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{p{3.3cm} X p{2.6cm}}
+\toprule
+\textbf{Ενότητα} & \textbf{Προτεινόμενο περιεχόμενο} & \textbf{Στόχος έκτασης} \\
+\midrule
+START HERE & πλάνο χρόνου + διάγνωση + οδηγίες & 1 σελίδα \\
+CORE & συμπυκνωμένη θεωρία + τύποι + flash questions & 3--4 σελίδες \\
+METHODS & method cards + λυμένα παραδείγματα + άμεση εφαρμογή & 5--6 σελίδες \\
+PRACTICE & 3 επίπεδα + common traps + quick check & 5--6 σελίδες \\
+TEST & mock test + review + exam day & 3--4 σελίδες \\
+\midrule
+\textbf{Σύνολο} & \textbf{Μαθητικό kit} & \textbf{17--21 σελίδες} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Οι λύσεις μπορούν να αποτελούν ξεχωριστό αρχείο περίπου 8--12 σελίδων, ανάλογα με τη φύση των θεμάτων.
+
+\section{Αρχή “λίγα για τον μαθητή, πολλά στο παρασκήνιο”}
+
+Η πιο σημαντική οργανωτική αρχή για την παραγωγή του kit είναι ότι η \textbf{βάση δεδομένων / βιβλιοθήκη του εκπαιδευτικού} μπορεί να είναι πολύ μεγαλύτερη από το τελικό έντυπο.
+
+Για παράδειγμα, εσωτερικά μπορούν να υπάρχουν δεκάδες ασκήσεις με μεταδεδομένα όπως:
+
+\begin{itemize}
+  \item κατηγορία άσκησης,
+  \item prerequisite,
+  \item δυσκολία,
+  \item συνηθισμένα λάθη,
+  \item χρόνος επίλυσης,
+  \item σχέση με συγκεκριμένη Method Card.
+\end{itemize}
+
+Ο μαθητής, όμως, βλέπει μόνο το μικρό υποσύνολο που απαιτείται για τη συγκεκριμένη προετοιμασία.
+
+\begin{principlebox}[Σημαντική σχεδιαστική αρχή]
+\textbf{Το μεγάλο μέρος της δουλειάς βρίσκεται πίσω από το kit, όχι μπροστά στον μαθητή.}
+\end{principlebox}
+
+Αυτό επιτρέπει προσωποποίηση χωρίς να αυξάνεται η ορατή πολυπλοκότητα.
+
+\section{Τι δεν πρέπει να γίνει}
+
+\begin{itemize}
+  \item Να επανέλθει η λογική «ένα ξεχωριστό PDF για κάθε ιδέα».
+  \item Να μετατραπεί το CORE σε εκτενή θεωρία.
+  \item Να γεμίσει το PRACTICE με πολλές παρόμοιες ασκήσεις.
+  \item Να υπάρχουν πολλές Method Cards που ουσιαστικά διδάσκουν το ίδιο πράγμα.
+  \item Να κρύβεται η τελική λύση πριν ο μαθητής προσπαθήσει.
+  \item Να υπάρχει υπερβολική διακοσμητική χρήση εικονιδίων και χρωμάτων.
+\end{itemize}
+
+\begin{warningbox}[Κριτήριο πριν από κάθε νέα σελίδα]
+Πριν προστεθεί οποιαδήποτε σελίδα, πρέπει να απαντάται η ερώτηση: \textbf{«Ποια μαθητική δυσκολία λύνει αυτή η σελίδα;»} Αν δεν υπάρχει σαφής απάντηση, η σελίδα πιθανότατα δεν χρειάζεται να υπάρχει.
+\end{warningbox}
+
+\section{Τελικό μοντέλο λειτουργίας}
+
+Το Math Exam Kit πρέπει να είναι ταυτόχρονα:
+
+\begin{center}
+\begin{tikzpicture}[node distance=0.65cm and 1.0cm]
+\node[draw=primary,fill=softblue,rounded corners,align=center,minimum width=3.1cm,minimum height=1cm,font=\bfseries] (a) {Απλό\\στη χρήση};
+\node[draw=primary,fill=softblue,rounded corners,align=center,minimum width=3.1cm,minimum height=1cm,font=\bfseries,right=of a] (b) {Στοχευμένο\\στην ύλη};
+\node[draw=primary,fill=softblue,rounded corners,align=center,minimum width=3.1cm,minimum height=1cm,font=\bfseries,right=of b] (c) {Πλούσιο\\σε παιδαγωγική αξία};
+\node[draw=primary,fill=softblue,rounded corners,align=center,minimum width=3.1cm,minimum height=1cm,font=\bfseries,right=of c] (d) {Ελέγξιμο\\ως προς την ετοιμότητα};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Η τελική υπόσχεση προς τον μαθητή]
+\centering
+\Large
+\textbf{«Δεν χρειάζεται να αναρωτιέσαι τι να διαβάσεις. Το kit σου δείχνει τη διαδρομή.»}
+\end{keybox}
+
+\section{Συνοπτική προδιαγραφή του τελικού kit}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{longtable}{p{2.7cm} p{4.0cm} p{6.4cm}}
+\toprule
+\textbf{Tab} & \textbf{Ερώτημα} & \textbf{Τι περιέχει} \\
+\midrule
+01 & \faCompass\ \textbf{START HERE} & χρόνος προετοιμασίας, αυτοδιάγνωση, διαδρομή \\
+02 & \faBrain\ \textbf{CORE} & θεωρία, τύποι, SOS, flash questions, traps \\
+03 & \faRoute\ \textbf{METHODS} & αναγνώριση τύπου, βήματα, λυμένο παράδειγμα, λάθος, άμεση εφαρμογή \\
+04 & \faDumbbell\ \textbf{PRACTICE} & Level 1, Level 2, Level 3, common traps, hints, quick check \\
+05 & \faFlagCheckered\ \textbf{TEST} & mock test, review, προσωπικά λάθη, exam day card \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section{Συμπέρασμα}
+
+Η συμπυκνωμένη έκδοση δεν είναι απλώς μικρότερη. Είναι \textbf{καλύτερα οργανωμένη}. Η βασική αλλαγή είναι ότι ο μαθητής δεν διαχειρίζεται πλέον μία συλλογή εργαλείων· ακολουθεί ένα σχεδιασμένο σύστημα.
+
+Το τελικό μοντέλο μπορεί να συνοψιστεί ως εξής:
+
+\begin{center}
+\Large\bfseries
+\faCompass\ Start $\rightarrow$ \faBrain\ Know $\rightarrow$ \faRoute\ Solve $\rightarrow$ \faDumbbell\ Practice $\rightarrow$ \faFlagCheckered\ Test
+\end{center}
+
+\begin{successbox}[Κριτήριο επιτυχίας]
+Το Math Exam Kit είναι επιτυχημένο όταν ο μαθητής, μπροστά σε ένα διαγώνισμα, δεν αναρωτιέται «ποιο από όλα τα φυλλάδια να ανοίξω;», αλλά ακολουθεί αυτόματα τη σωστή επόμενη ενέργεια.
+\end{successbox}
+
+\vfill
+\begin{center}
+\small
+\textit{Επόμενο στάδιο παραγωγής: εφαρμογή της συγκεκριμένης αρχιτεκτονικής σε ένα πραγματικό κεφάλαιο, ώστε να δοκιμαστεί η ισορροπία μεταξύ συμπύκνωσης, πληρότητας και χρόνου μελέτης.}
+\end{center}
+
+\end{document}

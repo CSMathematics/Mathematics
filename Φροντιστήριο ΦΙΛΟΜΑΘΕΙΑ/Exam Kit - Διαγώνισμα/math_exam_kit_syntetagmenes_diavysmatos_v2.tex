@@ -1,0 +1,982 @@
+% !TeX program = xelatex
+% MATH EXAM KIT - Συντεταγμένες διανύσματος (αναθεωρημένη έκδοση)
+% Compile twice with XeLaTeX (or LuaLaTeX) for the table of contents.
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ------------------------------------------------------------------
+% LANGUAGE, FONTS, MATHEMATICS
+% ------------------------------------------------------------------
+\usepackage{fontspec}
+\setmainfont{Minion Pro}
+\setsansfont{Century Gothic}
+
+\let\myBbbk\Bbbk
+\let\Bbbk\relax
+\usepackage[curlybraces,amsbb,mtphrb]{mtpro2}
+
+\usepackage[a4paper,top=2.15cm,bottom=2.0cm,left=2.0cm,right=2.0cm,headheight=16pt,footskip=22pt]{geometry}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array,multirow,colortbl}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\usepackage{needspace}
+\usepackage{setspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,angles,quotes,intersections}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage{tasks}
+\usepackage{etoolbox}
+
+% ------------------------------------------------------------------
+% VISUAL IDENTITY
+% ------------------------------------------------------------------
+\definecolor{Ink}{HTML}{202C3A}
+\definecolor{Blue}{HTML}{286A9B}
+\definecolor{BlueLight}{HTML}{EAF3F9}
+\definecolor{Teal}{HTML}{168477}
+\definecolor{TealLight}{HTML}{E8F5F2}
+\definecolor{Amber}{HTML}{B77720}
+\definecolor{AmberLight}{HTML}{FBF3E5}
+\definecolor{Purple}{HTML}{7052A0}
+\definecolor{PurpleLight}{HTML}{F2EDF8}
+\definecolor{Red}{HTML}{B64C4C}
+\definecolor{RedLight}{HTML}{FAEEEE}
+\definecolor{GrayText}{HTML}{5E6873}
+\definecolor{Line}{HTML}{D9E0E6}
+\definecolor{Paper}{HTML}{F7F9FB}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Blue,
+  urlcolor=Teal,
+  pdftitle={MATH EXAM KIT - Συντεταγμένες διανύσματος},
+  pdfauthor={Εκπαιδευτικό υλικό Μαθηματικών},
+  pdfsubject={Μαθηματικά Προσανατολισμού Β΄ Λυκείου - Συντεταγμένες διανύσματος}
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=4pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.23}
+\setstretch{1.035}
+\setlength{\tabcolsep}{5pt}
+
+\titleformat{\section}{\Large\bfseries\sffamily\color{Ink}}{\thesection}{0.65em}{}[\vspace{2pt}\color{Line}\titlerule]
+\titleformat{\subsection}{\large\bfseries\sffamily\color{Blue}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily\color{Teal}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{17pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{GrayText}MATH EXAM KIT}
+\fancyhead[R]{\sffamily\small\color{GrayText}Συντεταγμένες διανύσματος}
+\fancyfoot[L]{\sffamily\scriptsize\color{GrayText}Μαθηματικά Προσανατολισμού Β΄ Λυκείου}
+\fancyfoot[R]{\sffamily\scriptsize\color{GrayText}\thepage\,/\,\pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ------------------------------------------------------------------
+% BOXES AND SHORTCUTS
+% ------------------------------------------------------------------
+\tcbset{
+  enhanced,
+  boxrule=0pt,
+  arc=2mm,
+  left=3mm,right=3mm,top=2.2mm,bottom=2.2mm,
+  before skip=6pt,after skip=7pt
+}
+\newtcolorbox{bluebox}[1][]{colback=BlueLight,colframe=Blue,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{tealbox}[1][]{colback=TealLight,colframe=Teal,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{amberbox}[1][]{colback=AmberLight,colframe=Amber,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{purplebox}[1][]{colback=PurpleLight,colframe=Purple,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{redbox}[1][]{colback=RedLight,colframe=Red,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{plainbox}[1][]{colback=Paper,colframe=Line,title={#1},fonttitle=\bfseries\sffamily,coltitle=Ink}
+\newtcolorbox{examplebox}[1][]{colback=Paper,colframe=Blue!65!Ink,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{solutionbox}[1][]{colback=TealLight!65!white,colframe=Teal!70!black,title={#1},fonttitle=\bfseries\sffamily,coltitle=white}
+\newtcolorbox{exercisebox}[1][]{colback=white,colframe=Line,title={#1},fonttitle=\bfseries\sffamily,coltitle=Ink}
+\newcommand{\faI}[1]{\textcolor{Blue}{\faIcon{#1}}}
+\newcommand{\en}[1]{\textenglish{#1}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vect}[1]{\overrightarrow{#1}}
+\newcommand{\vct}[2]{\left(#1,#2\right)}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\blankline}{\par\vspace{0.2cm}\noindent\rule{\linewidth}{0.35pt}\par\vspace{0.28cm}}
+\newcommand{\shortblank}{\rule{2.6cm}{0.35pt}}
+\newcommand{\score}[1]{\hfill\textcolor{GrayText}{\small[\,#1 μον.\,]}}
+\newcommand{\checkbox}{\fbox{\rule{0pt}{1.1ex}\rule{1.1ex}{0pt}}}
+\newcommand{\answerline}{\par\noindent\rule{\linewidth}{0.35pt}\par\vspace{0.28cm}}
+\newcommand{\topiclabel}[1]{\textsf{\footnotesize\bfseries\color{Blue}#1}}
+\newcommand{\vectorpair}[4]{\left(#1,#2\right),\quad\left(#3,#4\right)}
+
+\begin{document}
+
+% ==================================================================
+% COVER
+% ==================================================================
+\thispagestyle{empty}
+\vspace*{0.8cm}
+\begin{center}
+  {\sffamily\bfseries\color{Blue}\Large MATH EXAM KIT}\par
+  \vspace{0.8cm}
+  {\sffamily\bfseries\color{Ink}\fontsize{31}{36}\selectfont ΣΥΝΤΕΤΑΓΜΕΝΕΣ}\par
+  {\sffamily\bfseries\color{Ink}\fontsize{31}{36}\selectfont ΔΙΑΝΥΣΜΑΤΟΣ}\par
+  \vspace{0.45cm}
+  {\sffamily\color{Teal}\Large Μαθηματικά Προσανατολισμού Β΄ Λυκείου}\par
+  \vspace{0.9cm}
+  \begin{tikzpicture}[scale=0.92]
+    \draw[step=0.5,very thin,Line] (-3.8,-2.15) grid (3.8,2.15);
+    \draw[-{Stealth[length=3mm]},thick,Ink] (-4.0,0)--(4.05,0) node[right] {$x$};
+    \draw[-{Stealth[length=3mm]},thick,Ink] (0,-2.35)--(0,2.35) node[above] {$y$};
+    \draw[-{Stealth[length=3.5mm]},line width=1.4pt,Blue] (0,0)--(2.5,1.5) node[above right] {$\vec a=\left(\frac52,\frac32\right)$};
+    \draw[-{Stealth[length=3mm]},line width=1.2pt,Teal] (0,0)--(-1.5,1.5) node[above left] {$\vec b=\left(-\frac32,\frac32\right)$};
+    \fill[Blue] (2.5,1.5) circle (2pt);
+    \fill[Teal] (-1.5,1.5) circle (2pt);
+    \node[below left] at (0,0) {$O$};
+  \end{tikzpicture}
+  \vspace{0.35cm}
+  {\large\bfseries Θεωρία \;\textbullet\; Μεθοδολογία \;\textbullet\; Παραδείγματα \;\textbullet\; Ασκήσεις \;\textbullet\; Διαγώνισμα}\par
+\end{center}
+\vspace{0.35cm}
+\begin{bluebox}[\faI{bullseye}\quad Ο στόχος αυτού του kit]
+Να μπορείς να περνάς από τη γεωμετρική εικόνα ενός διανύσματος στη συμβολική του μορφή, να κάνεις σωστά πράξεις με συντεταγμένες και να χρησιμοποιείς τις συντεταγμένες για να λύνεις βασικά γεωμετρικά προβλήματα.
+\end{bluebox}
+\vfill
+\begin{tabularx}{\linewidth}{>{\bfseries\sffamily\color{Blue}}p{0.24\linewidth}X}
+ΟΝΟΜΑΤΕΠΩΝΥΜΟ & \hrulefill\\[10pt]
+ΤΜΗΜΑ & \hrulefill\\[10pt]
+ΗΜΕΡΟΜΗΝΙΑ & \hrulefill\\
+\end{tabularx}
+\vspace{0.4cm}
+\begin{center}
+{\sffamily\small\color{GrayText}Ένα προσωπικό εργαλείο επανάληψης και αυτοελέγχου.}
+\end{center}
+\clearpage
+
+% ==================================================================
+% CONTENTS + HOW TO USE
+% ==================================================================
+\section*{Περιεχόμενα και οδηγίες χρήσης}
+\addcontentsline{toc}{section}{Περιεχόμενα και οδηγίες χρήσης}
+\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\vspace{0.35cm}
+\begin{bluebox}[\faI{compass}\quad Πώς χρησιμοποιείς το kit]
+\begin{enumerate}
+  \item Ξεκίνα από το \textbf{διαγνωστικό checklist}. Μην προσπερνάς τις γνώσεις που δεν έχεις εμπεδώσει.
+  \item Διάβασε τη \textbf{συνοπτική θεωρία} και κράτησε δίπλα σου το φύλλο τύπων.
+  \item Μελέτησε τα \textbf{λυμένα παραδείγματα}, προσπαθώντας πρώτα να προβλέψεις το επόμενο βήμα.
+  \item Λύσε τις ασκήσεις με τη σειρά: \textbf{Βασικές} $\to$ \textbf{Τυπικές} $\to$ \textbf{Απαιτητικές}.
+  \item Κάνε το mini test χωρίς βοήθεια. Έλεγξε τις απαντήσεις και σημείωσε τα λάθη σου.
+  \item Ολοκλήρωσε το διαγώνισμα προσομοίωσης με χρονικό περιορισμό.
+\end{enumerate}
+\end{bluebox}
+
+\begin{plainbox}[Πρόταση διαχείρισης χρόνου]
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.17\linewidth}X}
+\toprule
+Χρόνος & Τι κάνω\\
+\midrule
+20 λεπτά & 5΄ φύλλο τύπων, 5΄ θεωρία, 7΄ δύο βασικές ασκήσεις, 3΄ έλεγχος λαθών.\\
+45 λεπτά & 10΄ θεωρία, 10΄ μεθοδολογία και λυμένα παραδείγματα, 20΄ ασκήσεις, 5΄ αυτοέλεγχος.\\
+90 λεπτά & 15΄ θεωρία, 20΄ παραδείγματα, 30΄ ασκήσεις, 20΄ mini test ή επανάληψη λαθών, 5΄ σύνοψη.\\
+\bottomrule
+\end{tabularx}
+\end{plainbox}
+
+\begin{amberbox}[\faI{exclamation-triangle}\quad Σημαντική διευκρίνιση ύλης]
+Το παρόν πακέτο καλύπτει τις βασικές έννοιες της §1.4 «Συντεταγμένες στο επίπεδο»: συντεταγμένες και πράξεις διανυσμάτων, διάνυσμα με γνωστά άκρα, μέσο και βαρύκεντρο, μέτρο και απόσταση, παραλληλία και συντελεστή διεύθυνσης. Δεν περιλαμβάνει το εσωτερικό γινόμενο της §1.5. Πριν από κάθε διαγώνισμα, ο/η εκπαιδευτικός προσαρμόζει το πακέτο στην ακριβή εξεταστέα ύλη και στις οδηγίες του σχολείου.
+\end{amberbox}
+\clearpage
+
+% ==================================================================
+% DIAGNOSTIC / CHECKLIST
+% ==================================================================
+\section{Ξεκινώ από εδώ: διαγνωστικός έλεγχος}
+\subsection{Τι γνωρίζω ήδη;}
+Σημείωσε σε κάθε γραμμή την επιλογή που περιγράφει καλύτερα την ετοιμότητά σου.
+
+\begin{tabularx}{\linewidth}{X c c c}
+\toprule
+\textbf{Μπορώ να...} & \textbf{Ναι} & \textbf{Μερικώς} & \textbf{Όχι}\\
+\midrule
+αναγνωρίζω την τετμημένη και την τεταγμένη ενός σημείου; & \checkbox & \checkbox & \checkbox\\
+γράφω ένα διάνυσμα στη μορφή $(x,y)$; & \checkbox & \checkbox & \checkbox\\
+μετατρέπω $x\vec i+y\vec j$ σε συντεταγμένες; & \checkbox & \checkbox & \checkbox\\
+προσθέτω και αφαιρώ διανύσματα; & \checkbox & \checkbox & \checkbox\\
+υπολογίζω γραμμικό συνδυασμό διανυσμάτων; & \checkbox & \checkbox & \checkbox\\
+βρίσκω τις συντεταγμένες του $\vect{AB}$; & \checkbox & \checkbox & \checkbox\\
+υπολογίζω το μέσο ενός τμήματος; & \checkbox & \checkbox & \checkbox\\
+υπολογίζω μέτρο διανύσματος και απόσταση σημείων; & \checkbox & \checkbox & \checkbox\\
+βρίσκω το βαρύκεντρο τριγώνου από τις κορυφές του; & \checkbox & \checkbox & \checkbox\\
+υπολογίζω τον συντελεστή διεύθυνσης ενός μη κατακόρυφου διανύσματος; & \checkbox & \checkbox & \checkbox\\
+ελέγχω αν δύο διανύσματα είναι παράλληλα; & \checkbox & \checkbox & \checkbox\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Γρήγορη αυτοαξιολόγηση}
+\begin{enumerate}
+  \item Αν $\vec a=4\vec i-\vec j$, ποιες είναι οι συντεταγμένες του;
+  \item Αν $A(1,2)$ και $B(4,6)$, ποιες είναι οι συντεταγμένες του $\vect{AB}$;
+  \item Αν $\vec u=(2,-1)$ και $\vec v=(1,3)$, υπολόγισε το $\vec u+\vec v$.
+  \item Ποιο είναι το μέτρο του $\vec w=(3,4)$;
+  \item Πότε δύο διανύσματα του επιπέδου είναι παράλληλα;
+  \item Πώς υπολογίζω τον συντελεστή διεύθυνσης του $(2,6)$;
+  \item Ποιο είναι το βαρύκεντρο τριγώνου με κορυφές $(0,0)$, $(6,0)$ και $(0,3)$;
+\end{enumerate}
+\begin{plainbox}[Πού θα εστιάσω;]
+\textbf{Αν δυσκολεύτηκα στις μετατροπές ή στις πράξεις:} επανάλαβε τη συνοπτική θεωρία, το φύλλο τύπων και τα πρώτα λυμένα παραδείγματα.\\
+\textbf{Αν δυσκολεύτηκα σε μέσο, βαρύκεντρο ή διάνυσμα με γνωστά άκρα:} μελέτησε τους αντίστοιχους τύπους και ξαναλύσε τα παραδείγματα της μεθοδολογίας.\\
+\textbf{Αν δυσκολεύτηκα σε παραλληλία ή συντελεστή διεύθυνσης:} επανάλαβε τις σχετικές υποενότητες της θεωρίας και τις ασκήσεις παραμέτρων.
+\end{plainbox}
+\clearpage
+
+% ==================================================================
+% THEORY
+% ==================================================================
+\section{Θεωρία σε μία ματιά}
+\subsection{Καρτεσιανό επίπεδο και μοναδιαία διανύσματα}
+Σε ένα ορθοκανονικό σύστημα συντεταγμένων $Oxy$ οι άξονες είναι κάθετοι και έχουν κοινή αρχή το $O$. Τα μοναδιαία διανύσματα των θετικών ημιαξόνων συμβολίζονται με $\vec i$ και $\vec j$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82]
+  \draw[step=1,very thin,Line] (-3,-2) grid (4,3);
+  \draw[-{Stealth[length=3mm]},thick,Ink] (-3.3,0)--(4.35,0) node[right] {$x$};
+  \draw[-{Stealth[length=3mm]},thick,Ink] (0,-2.3)--(0,3.35) node[above] {$y$};
+  \draw[-{Stealth[length=3mm]},line width=1.2pt,Blue] (0,0)--(1,0) node[midway,below] {$\vec i$};
+  \draw[-{Stealth[length=3mm]},line width=1.2pt,Teal] (0,0)--(0,1) node[midway,left] {$\vec j$};
+  \fill[Purple] (2,2) circle (2pt) node[above right] {$A(2,2)$};
+  \draw[dashed,Purple] (2,0)--(2,2)--(0,2);
+  \node[below left] at (0,0) {$O$};
+\end{tikzpicture}
+\end{center}
+
+\begin{bluebox}[\faI{book-open}\quad Θυμήσου]
+Το σημείο $A(x,y)$ περιγράφει \textbf{θέση} στο επίπεδο. Το διάνυσμα $\vec a=(x,y)$ περιγράφει \textbf{μετατόπιση} με οριζόντια συνιστώσα $x$ και κατακόρυφη συνιστώσα $y$. Τα δύο αντικείμενα συνδέονται όταν το διάνυσμα έχει αρχή το $O$ και πέρας το $A$.
+\end{bluebox}
+
+\subsection{Συντεταγμένες διανύσματος}
+Κάθε διάνυσμα $\vec a$ του επιπέδου γράφεται κατά μοναδικό τρόπο ως γραμμικός συνδυασμός των $\vec i,\vec j$:
+\[
+  \boxed{\vec a=x\vec i+y\vec j\quad\Longleftrightarrow\quad \vec a=(x,y)}.
+\]
+Οι πραγματικοί αριθμοί $x,y$ λέγονται συντεταγμένες του διανύσματος: $x$ τετμημένη και $y$ τεταγμένη.
+
+\begin{examplebox}[Παράδειγμα 1 - Από τη μορφή $x\vec i+y\vec j$ στις συντεταγμένες]
+Αν $\vec a=3\vec i-2\vec j$, τότε οι συντελεστές των $\vec i,\vec j$ είναι αντίστοιχα $3,-2$. Άρα
+\[
+\boxed{\vec a=(3,-2).}
+\]
+Αντίστροφα, αν $\vec b=(-4,5)$, τότε $\vec b=-4\vec i+5\vec j$.
+\end{examplebox}
+
+\subsection{Ισότητα διανυσμάτων}
+Δύο διανύσματα είναι ίσα αν και μόνο αν έχουν ίσες τις αντίστοιχες συντεταγμένες:
+\[
+\boxed{(x_1,y_1)=(x_2,y_2)\iff x_1=x_2\;\text{και}\;y_1=y_2.}
+\]
+\begin{amberbox}[Προσοχή]
+Δεν αρκεί να έχουν ίσο μέτρο. Για να είναι δύο διανύσματα ίσα, πρέπει να έχουν και την ίδια διεύθυνση και την ίδια φορά. Σε συντεταγμένες αυτό ελέγχεται με την ισότητα και των δύο συντεταγμένων.
+\end{amberbox}
+
+\subsection{Πράξεις και γραμμικοί συνδυασμοί}
+Αν $\vec a=(x_1,y_1)$ και $\vec b=(x_2,y_2)$, τότε:
+\begin{align*}
+  \vec a+\vec b&=(x_1+x_2,\;y_1+y_2),\\
+  \vec a-\vec b&=(x_1-x_2,\;y_1-y_2),\\
+  k\vec a&=(kx_1,\;ky_1),\\
+  \lambda\vec a+\mu\vec b&=(\lambda x_1+\mu x_2,\;\lambda y_1+\mu y_2).
+\end{align*}
+\begin{tealbox}[\faI{lightbulb}\quad Κανόνας]
+Οι πράξεις γίνονται \textbf{συντεταγμένη προς συντεταγμένη}: πρώτα στις τετμημένες και έπειτα στις τεταγμένες. Δεν προσθέτουμε ποτέ οριζόντια με κατακόρυφη συνιστώσα.
+\end{tealbox}
+
+\subsection{Διάνυσμα με γνωστά άκρα}
+Για $A(x_A,y_A)$ και $B(x_B,y_B)$, οι συντεταγμένες του διανύσματος από το $A$ προς το $B$ είναι
+\[
+\boxed{\vect{AB}=(x_B-x_A,\;y_B-y_A).}
+\]
+Δηλαδή αφαιρούμε τις συντεταγμένες της αρχής από τις αντίστοιχες συντεταγμένες του πέρατος.
+
+\subsection{Μέσο τμήματος}
+Αν $M$ είναι το μέσο του τμήματος με άκρα $A(x_A,y_A)$ και $B(x_B,y_B)$, τότε
+\[
+\boxed{M\left(\frac{x_A+x_B}{2},\frac{y_A+y_B}{2}\right).}
+\]
+Το μέσο έχει ως τετμημένη τον μέσο όρο των τετμημένων και ως τεταγμένη τον μέσο όρο των τεταγμένων.
+
+\subsection{Βαρύκεντρο τριγώνου}
+Το \textbf{βαρύκεντρο} $G$ ενός τριγώνου είναι το σημείο τομής των διαμέσων του. Αν οι κορυφές του είναι $A(x_A,y_A)$, $B(x_B,y_B)$ και $\Gamma(x_\Gamma,y_\Gamma)$, τότε οι συντεταγμένες του βαρύκεντρου είναι οι μέσοι όροι των αντίστοιχων συντεταγμένων των κορυφών:
+\[
+\boxed{G\left(\frac{x_A+x_B+x_\Gamma}{3},\;\frac{y_A+y_B+y_\Gamma}{3}\right).}
+\]
+\begin{examplebox}[Παράδειγμα - Υπολογισμός βαρύκεντρου]
+Για τρίγωνο με κορυφές $A(0,0)$, $B(6,0)$ και $\Gamma(0,3)$ έχουμε
+\[G\left(\frac{0+6+0}{3},\frac{0+0+3}{3}\right)=\boxed{G(2,1)}.\]
+\end{examplebox}
+
+\subsection{Μέτρο διανύσματος και απόσταση}
+Αν $\vec a=(x,y)$, τότε από το Πυθαγόρειο θεώρημα:
+\[
+\boxed{\abs{\vec a}=\sqrt{x^2+y^2}.}
+\]
+Επειδή $\abs{\vect{AB}}=AB$, η απόσταση δύο σημείων είναι
+\[
+\boxed{AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}.}
+\]
+
+\subsection{Συνθήκη παραλληλίας}
+Για $\vec a=(x_1,y_1)$ και $\vec b=(x_2,y_2)$ ισχύει
+\[
+\boxed{\vec a\parallel\vec b\iff x_1y_2-y_1x_2=0.}
+\]
+Η σχέση αυτή εκφράζει ότι οι αντίστοιχες συντεταγμένες των δύο διανυσμάτων είναι ανάλογες, όταν οι σχετικές διαιρέσεις ορίζονται.
+
+\subsection{Συντελεστής διεύθυνσης διανύσματος}
+Αν $\vec a=(x,y)$ και $x\ne0$, ο \textbf{συντελεστής διεύθυνσης} του διανύσματος είναι
+\[\boxed{\lambda_{\vec a}=\frac{y}{x}=\tan\varphi,}\]
+όπου $\varphi$ είναι η γωνία που σχηματίζει το διάνυσμα με τον θετικό ημιάξονα $Ox$. Αν $x=0$, το διάνυσμα είναι κατακόρυφο και ο συντελεστής διεύθυνσης \textbf{δεν ορίζεται}. Για δύο μη μηδενικά, μη κατακόρυφα διανύσματα, η παραλληλία ισοδυναμεί με την ισότητα των συντελεστών διεύθυνσής τους.
+\begin{amberbox}[Προσοχή]
+Το διάνυσμα $(0,5)$ είναι κατακόρυφο και δεν έχει συντελεστή διεύθυνσης. Αντίθετα, το $(5,0)$ έχει συντελεστή διεύθυνσης $0$.
+\end{amberbox}
+\clearpage
+
+\section{Τύποι που πρέπει να θυμάμαι}
+\subsection{Το βασικό φύλλο τύπων}
+\begin{tabularx}{\linewidth}{>{\bfseries}p{0.32\linewidth}X}
+\toprule
+\textbf{Ζητούμενο} & \textbf{Τύπος / Κανόνας}\\
+\midrule
+Συντεταγμένες διανύσματος & $\vec a=x\vec i+y\vec j\iff \vec a=(x,y)$\\
+Άθροισμα & $(x_1,y_1)+(x_2,y_2)=(x_1+x_2,y_1+y_2)$\\
+Διαφορά & $(x_1,y_1)-(x_2,y_2)=(x_1-x_2,y_1-y_2)$\\
+Πολλαπλασιασμός με αριθμό & $k(x,y)=(kx,ky)$\\
+Γραμμικός συνδυασμός & $\lambda\vec a+\mu\vec b=(\lambda x_1+\mu x_2,\lambda y_1+\mu y_2)$\\
+Διάνυσμα με άκρα $A,B$ & $\vect{AB}=(x_B-x_A,\;y_B-y_A)$\\
+Μέσο τμήματος & $M\left(\dfrac{x_A+x_B}{2},\dfrac{y_A+y_B}{2}\right)$\\
+Βαρύκεντρο τριγώνου & $G\left(\dfrac{x_A+x_B+x_\Gamma}{3},\dfrac{y_A+y_B+y_\Gamma}{3}\right)$\\
+Μέτρο διανύσματος & $\abs{\vec a}=\sqrt{x^2+y^2}$\\
+Απόσταση δύο σημείων & $AB=\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$\\
+Παραλληλία & $(x_1,y_1)\parallel(x_2,y_2)\iff x_1y_2-y_1x_2=0$\\
+Συντελεστής διεύθυνσης & $\lambda_{\vec a}=\dfrac{y}{x}$, για $x\ne0$\\
+\bottomrule
+\end{tabularx}
+
+\begin{redbox}[\faI{exclamation-triangle}\quad Δύο λάθη που κοστίζουν]
+\begin{itemize}
+  \item Στο $\vect{AB}$ κάνουμε \textbf{πέρας μείον αρχή}: $B-A$, όχι $A-B$.
+  \item Στο μέτρο υψώνουμε στο τετράγωνο και τις δύο συντεταγμένες και μετά παίρνουμε τετραγωνική ρίζα. Δεν προσθέτουμε απλώς τις απόλυτες τιμές.
+\end{itemize}
+\end{redbox}
+
+\subsection{Πότε χρησιμοποιώ κάθε τύπο;}
+\begin{tabularx}{\linewidth}{p{0.31\linewidth}X}
+\toprule
+\textbf{Λέξεις-κλειδιά στην εκφώνηση} & \textbf{Τι κάνω}\\
+\midrule
+«να βρείτε τις συντεταγμένες» & Αναζητώ τον ορισμό ή τη διαφορά συντεταγμένων άκρων.\\
+«γραμμικός συνδυασμός» & Πολλαπλασιάζω κάθε διάνυσμα με τον συντελεστή του και προσθέτω.\\
+«μέσο του τμήματος» & Χρησιμοποιώ τον μέσο όρο των τετμημένων και των τεταγμένων.\\
+«βαρύκεντρο τριγώνου» & Υπολογίζω τους μέσους όρους των τριών τετμημένων και των τριών τεταγμένων.\\
+«συντελεστής διεύθυνσης» & Διαιρώ την τεταγμένη με την τετμημένη, εφόσον η τετμημένη δεν είναι μηδέν.\\
+«μέτρο» ή «απόσταση» & Εφαρμόζω Πυθαγόρειο θεώρημα στις δύο συνιστώσες.\\
+«παράλληλα» ή «συνευθειακά» & Ελέγχω μηδενισμό της ορίζουσας / αναλογία συντεταγμένων.\\
+\bottomrule
+\end{tabularx}
+\clearpage
+
+% ==================================================================
+% METHODS + WORKED EXAMPLES
+% ==================================================================
+\section{Μεθοδολογία: πώς αντιμετωπίζω κάθε τύπο άσκησης}
+\subsection{Τύπος Α: Δίνονται οι συντεταγμένες ή η μορφή με $\vec i,\vec j$}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Διαβάζω με τη σειρά τον συντελεστή του $\vec i$ και τον συντελεστή του $\vec j$.
+  \item Γράφω τους δύο αριθμούς σε διατεταγμένο ζεύγος.
+  \item Ελέγχω προσεκτικά τα πρόσημα.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 2]
+Να βρεθούν οι συντεταγμένες των διανυσμάτων
+$\vec u=5\vec i+2\vec j$ και $\vec v=-3\vec i-4\vec j$.
+\[
+\vec u=(5,2),\qquad \vec v=(-3,-4).
+\]
+\textbf{Έλεγχος:} η πρώτη συντεταγμένη αντιστοιχεί στο $\vec i$ και η δεύτερη στο $\vec j$.
+\end{examplebox}
+
+\subsection{Τύπος Β: Δίνονται τα άκρα ενός διανύσματος}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Καταγράφω $A(x_A,y_A)$ και $B(x_B,y_B)$.
+  \item Αφαιρώ τις συντεταγμένες του αρχικού σημείου από τις αντίστοιχες του τελικού.
+  \item Αν ζητείται μέτρο, εφαρμόζω τον τύπο του μέτρου στο διάνυσμα που βρήκα.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 3]
+Δίνονται $A(-2,1)$ και $B(4,4)$. Να βρεθούν οι συντεταγμένες και το μέτρο του $\vect{AB}$.
+\begin{align*}
+\vect{AB}&=(4-(-2),\;4-1)=(6,3),\\
+\abs{\vect{AB}}&=\sqrt{6^2+3^2}=\sqrt{45}=3\sqrt5.
+\end{align*}
+\textbf{Ερμηνεία:} από το $A$ στο $B$ κινούμαστε 6 μονάδες δεξιά και 3 μονάδες προς τα πάνω.
+\end{examplebox}
+
+\clearpage
+\subsection{Τύπος Γ: Ζητείται γραμμικός συνδυασμός}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Αντικαθιστώ κάθε διάνυσμα με το ζεύγος συντεταγμένων του.
+  \item Πολλαπλασιάζω και τις δύο συντεταγμένες με τον αντίστοιχο αριθμό.
+  \item Προσθέτω ή αφαιρώ τις πρώτες συντεταγμένες μεταξύ τους και το ίδιο κάνω με τις δεύτερες.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 4]
+Αν $\vec a=(2,-1)$ και $\vec b=(-3,4)$, να υπολογιστεί το $2\vec a-\vec b$.
+\begin{align*}
+2\vec a-\vec b&=2(2,-1)-(-3,4)\\
+&=(4,-2)+(3,-4)\\
+&=\boxed{(7,-6)}.
+\end{align*}
+\end{examplebox}
+\clearpage
+
+\subsection{Τύπος Δ: Ζητείται το μέσο ενός τμήματος}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Γράφω τις συντεταγμένες των άκρων.
+  \item Προσθέτω τις τετμημένες και διαιρώ με 2.
+  \item Προσθέτω τις τεταγμένες και διαιρώ με 2.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 5]
+Το μέσο του τμήματος $AB$ με $A(-4,2)$ και $B(2,8)$ είναι
+\[
+M\left(\frac{-4+2}{2},\frac{2+8}{2}\right)=\boxed{M(-1,5)}.
+\]
+\end{examplebox}
+
+\subsection{Τύπος Ε: Ελέγχω αν δύο διανύσματα είναι παράλληλα}
+\begin{bluebox}[Βήματα]
+Για $\vec a=(x_1,y_1)$ και $\vec b=(x_2,y_2)$ υπολογίζω
+\[
+D=x_1y_2-y_1x_2.
+\]
+Αν $D=0$, τα διανύσματα είναι παράλληλα. Αν $D\ne0$, δεν είναι παράλληλα.
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 6]
+Εξετάζουμε αν $\vec a=(2,3)$ και $\vec b=(-4,-6)$ είναι παράλληλα.
+\[
+D=2\cdot(-6)-3\cdot(-4)=-12+12=0.
+\]
+Άρα τα διανύσματα είναι παράλληλα. Πράγματι, $\vec b=-2\vec a$.
+\end{examplebox}
+
+\subsection{Τύπος ΣΤ: Ζητείται το βαρύκεντρο τριγώνου}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Καταγράφω τις συντεταγμένες και των τριών κορυφών.
+  \item Προσθέτω τις τρεις τετμημένες και διαιρώ με $3$.
+  \item Κάνω το ίδιο για τις τρεις τεταγμένες.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 7 - Βαρύκεντρο]
+Για $A(1,2)$, $B(4,2)$ και $\Gamma(1,8)$:
+\[G\left(\frac{1+4+1}{3},\frac{2+2+8}{3}\right)=\boxed{G(2,4)}.\]
+\end{examplebox}
+
+\subsection{Τύπος Ζ: Ζητείται ο συντελεστής διεύθυνσης}
+\begin{bluebox}[Βήματα]
+\begin{enumerate}
+  \item Γράφω το διάνυσμα στη μορφή $(x,y)$.
+  \item Ελέγχω αν $x\ne0$. Αν $x=0$, ο συντελεστής διεύθυνσης δεν ορίζεται.
+  \item Αν $x\ne0$, υπολογίζω $y/x$ και απλοποιώ το κλάσμα.
+\end{enumerate}
+\end{bluebox}
+\begin{examplebox}[Λυμένο παράδειγμα 8 - Συντελεστής διεύθυνσης]
+Για $\vec a=(2,6)$ έχουμε $\lambda_{\vec a}=6/2=\boxed{3}$. Για το διάνυσμα $(0,5)$ ο συντελεστής διεύθυνσης δεν ορίζεται, επειδή η τετμημένη είναι μηδέν.
+\end{examplebox}
+
+\begin{amberbox}[Προσοχή στο μηδενικό διάνυσμα]
+Το κριτήριο με την ορίζουσα ισχύει και όταν ένα διάνυσμα είναι μηδενικό. Όταν χρησιμοποιείς αναλογία συντεταγμένων, πρόσεξε να μην διαιρείς με μηδέν. Η ορίζουσα είναι συνήθως ο ασφαλέστερος τρόπος.
+\end{amberbox}
+\clearpage
+
+% ==================================================================
+% MORE WORKED EXAMPLES
+% ==================================================================
+\section{Λυμένα παραδείγματα - συνδυάζω γνώσεις}
+\begin{examplebox}[Παράδειγμα 7 - Γραμμικός συνδυασμός με παράμετρο]
+Δίνονται $\vec a=(k,2)$ και $\vec b=(3,k-1)$. Να βρεθούν οι τιμές του $k$ για τις οποίες τα διανύσματα είναι παράλληλα.
+\begin{align*}
+ k(k-1)-2\cdot3&=0\\
+ k^2-k-6&=0\\
+ (k-3)(k+2)&=0.
+\end{align*}
+Επομένως $\boxed{k=3\text{ ή }k=-2}$.
+\end{examplebox}
+
+\begin{examplebox}[Παράδειγμα 8 - Κορυφές παραλληλογράμμου]
+Δίνονται τρεις διαδοχικές κορυφές παραλληλογράμμου $A(1,2)$, $B(5,3)$ και $\Gamma(7,7)$. Να βρεθούν οι συντεταγμένες της τέταρτης κορυφής $\Delta$.
+
+Σε παραλληλόγραμμο ισχύει $\vect{A\Delta}=\vect{B\Gamma}$. Άρα
+\[
+\vect{B\Gamma}=(7-5,7-3)=(2,4).
+\]
+Επειδή $\vect{A\Delta}=(x_\Delta-1,y_\Delta-2)=(2,4)$, έχουμε
+\[
+x_\Delta=3,\qquad y_\Delta=6.
+\]
+Άρα $\boxed{\Delta(3,6)}$.
+\end{examplebox}
+
+\begin{examplebox}[Παράδειγμα 9 - Κέντρο τμήματος με άγνωστο άκρο]
+Το μέσο του τμήματος με άκρα $A(-3,4)$ και $B(x,y)$ είναι το $M(2,1)$. Να βρεθούν οι συντεταγμένες του $B$.
+\[
+\frac{-3+x}{2}=2\Rightarrow x=7,\qquad
+\frac{4+y}{2}=1\Rightarrow y=-2.
+\]
+Άρα $\boxed{B(7,-2)}$.
+\end{examplebox}
+
+\begin{examplebox}[Παράδειγμα 10 - Βαρύκεντρο με άγνωστη κορυφή]
+Το βαρύκεντρο τριγώνου είναι $G(2,1)$ και δύο κορυφές είναι $A(0,0)$ και $B(3,0)$. Να βρεθεί η τρίτη κορυφή $\Gamma(x,y)$.
+Από τον τύπο του βαρύκεντρου:
+\[\frac{0+3+x}{3}=2,\qquad \frac{0+0+y}{3}=1.\]
+Άρα $x=3$, $y=3$ και $\boxed{\Gamma(3,3)}$.
+\end{examplebox}
+
+\begin{examplebox}[Παράδειγμα 11 - Συντελεστής διεύθυνσης και παραλληλία]
+Τα διανύσματα $\vec a=(2,6)$ και $\vec b=(-1,-3)$ έχουν συντελεστές διεύθυνσης $6/2=3$ και $(-3)/(-1)=3$ αντίστοιχα. Επομένως είναι παράλληλα. Η ίδια διαπίστωση προκύπτει και από $\vec b=-\frac12\vec a$.
+\end{examplebox}
+
+\begin{tealbox}[\faI{lightbulb}\quad Γεωμετρική ιδέα]
+Οι τύποι δεν είναι απομονωμένοι. Το διάνυσμα $\vect{AB}$ περιγράφει τη μετατόπιση από το $A$ στο $B$, το μέτρο του είναι η απόσταση $AB$, ενώ το μέσο $M$ βρίσκεται ακριβώς στη μισή μετατόπιση από το $A$ προς το $B$.
+\end{tealbox}
+\clearpage
+
+% ==================================================================
+% EXERCISES
+% ==================================================================
+\section{Τράπεζα ασκήσεων}
+\subsection{Level 1 - Βασικές ασκήσεις}
+\topiclabel{Στόχος:} Να εφαρμόζω σωστά τους βασικούς ορισμούς και τύπους.
+
+\begin{enumerate}[label=\textbf{1.\arabic*}]
+  \item Να γράψετε σε μορφή συντεταγμένων τα διανύσματα:
+  \begin{tasks}(2)
+    \task $\vec a=4\vec i-3\vec j$
+    \task $\vec b=-2\vec i+5\vec j$
+    \task $\vec c=-\vec i-\vec j$
+    \task $\vec d=7\vec i$
+  \end{tasks}
+  \item Αν $\vec u=(3,-2)$ και $\vec v=(-1,4)$, να υπολογίσετε:
+  \begin{tasks}(2)
+    \task $\vec u+\vec v$
+    \task $\vec u-\vec v$
+    \task $2\vec u$
+    \task $-3\vec v$
+  \end{tasks}
+  \item Δίνονται $A(1,-2)$ και $B(5,1)$. Να βρείτε τις συντεταγμένες του $\vect{AB}$ και το μέτρο του.
+  \item Να βρείτε το μέσο του τμήματος με άκρα $A(-2,4)$ και $B(6,0)$.
+  \item Να υπολογίσετε το μέτρο των διανυσμάτων $\vec a=(3,4)$ και $\vec b=(-5,12)$.
+  \item Αν $\vec a=(2,-3)$ και $\vec b=(1,4)$, να υπολογίσετε το $3\vec a-2\vec b$.
+  \item Να βρείτε τον συντελεστή διεύθυνσης του διανύσματος $\vec u=(4,-2)$.
+  \item Να βρείτε το βαρύκεντρο τριγώνου με κορυφές $A(0,0)$, $B(6,0)$ και $\Gamma(0,9)$.
+\end{enumerate}
+
+\subsection{Level 2 - Τυπικές ασκήσεις διαγωνίσματος}
+\topiclabel{Στόχος:} Να συνδυάζω δύο ή περισσότερες ιδιότητες.
+
+\begin{enumerate}[label=\textbf{2.\arabic*}]
+  \item Δίνονται $\vec a=(k,2)$ και $\vec b=(3,k-1)$. Να βρείτε τις τιμές του $k$ για τις οποίες τα διανύσματα είναι παράλληλα.
+  \item Τα σημεία είναι $A(-1,2)$, $B(3,4)$ και $\Gamma(5,-2)$. Να υπολογίσετε τα $\vect{AB}$ και $\vect{A\Gamma}$ και να εξετάσετε αν τα σημεία είναι συνευθειακά.
+  \item Το μέσο του τμήματος $AB$ είναι $M(1,3)$. Αν $A(-2,5)$, να βρείτε το $B$.
+  \item Δίνονται $\vec a=(2,1)$ και $\vec b=(-1,3)$. Να βρείτε τις συντεταγμένες του $\vec x=2\vec a+3\vec b$ και το μέτρο του.
+  \item Τα σημεία $A(0,1)$, $B(4,3)$ και $\Gamma(6,-1)$ είναι τρεις διαδοχικές κορυφές παραλληλογράμμου $AB\Gamma\Delta$. Να βρείτε το $\Delta$.
+  \item Να βρείτε τον συντελεστή διεύθυνσης του διανύσματος $\vec u=(-3,6)$.
+  \item Να βρείτε το βαρύκεντρο του τριγώνου με κορυφές $A(1,2)$, $B(4,2)$ και $\Gamma(1,8)$.
+\end{enumerate}
+
+\clearpage
+\subsection{Level 3 - Απαιτητικές / συνδυαστικές}
+\topiclabel{Στόχος:} Να επιλέγω κατάλληλη στρατηγική και να αιτιολογώ.
+
+\begin{enumerate}[label=\textbf{3.\arabic*}]
+  \item Δίνονται $A(2,-1)$, $B(6,2)$ και $\Gamma(8,6)$. Να βρείτε το σημείο $\Delta$ ώστε το $AB\Gamma\Delta$ να είναι παραλληλόγραμμο. Στη συνέχεια να υπολογίσετε το σημείο τομής των διαγωνίων.\par\vspace{0.55cm}
+  \item Να βρείτε τον πραγματικό αριθμό $\lambda$ ώστε τα διανύσματα $\vec u=(\lambda,\lambda+1)$ και $\vec v=(2,-1)$ να είναι παράλληλα.\par\vspace{0.55cm}
+  \item Δίνονται $A(1,2)$, $B(4,6)$ και $\Gamma(7,10)$. Να εξετάσετε αν τα σημεία είναι συνευθειακά. Να αιτιολογήσετε με διανύσματα.\par\vspace{0.55cm}
+  \item Τα σημεία $A(-2,1)$ και $B(4,5)$ είναι άκρα διαμέτρου κύκλου. Να βρείτε το κέντρο του κύκλου και το μήκος της διαμέτρου.\par\vspace{0.55cm}
+  \item Το βαρύκεντρο τριγώνου είναι $G(2,1)$ και δύο κορυφές του είναι $A(0,0)$ και $B(3,0)$. Να βρείτε την τρίτη κορυφή.\par\vspace{0.55cm}
+\end{enumerate}
+\clearpage
+
+% ==================================================================
+% ERROR ANALYSIS
+% ==================================================================
+\section{Find the Mistake - Βρες και διόρθωσε το λάθος}
+\begin{redbox}[\faI{search}\quad Η λανθασμένη λύση]
+Δίνονται $A(-2,3)$ και $B(4,-1)$. Ένας μαθητής γράφει:
+\[
+\vect{AB}=(-2-4,\;3-(-1))=(-6,4).
+\]
+\textbf{Ερώτημα:} Είναι σωστή η λύση; Εντόπισε το λάθος και γράψε τη σωστή απάντηση.
+\end{redbox}
+\textbf{Η δική μου διόρθωση:}
+\vspace{0.2cm}
+\answerline\answerline\answerline
+
+\subsection{Τρεις συνηθισμένες παγίδες}
+\begin{tabularx}{\linewidth}{p{0.30\linewidth}X}
+\toprule
+\textbf{Λανθασμένη σκέψη} & \textbf{Σωστή υπενθύμιση}\\
+\midrule
+«Στο $\vect{AB}$ αφαιρώ το $B$ από το $A$.» & Πάντα τελικό σημείο μείον αρχικό: $B-A$.\\
+«Το $|(3,-4)|$ είναι $3+4=7$.» & Το μέτρο είναι $\sqrt{3^2+(-4)^2}=5$.\\
+«Αν δύο διανύσματα έχουν ίδιο μέτρο, είναι ίσα.» & Ίσα σημαίνει ίδιες και τις δύο συντεταγμένες, όχι μόνο ίδιο μέτρο.\\
+\bottomrule
+\end{tabularx}
+
+\subsection{Απάντηση στο λάθος της αρχικής άσκησης}
+Το λάθος είναι ότι αντιστράφηκε η αφαίρεση. Για $\vect{AB}$ αφαιρούμε τις συντεταγμένες του $A$ από τις συντεταγμένες του $B$:
+\[
+\vect{AB}=(4-(-2),\;-1-3)=\boxed{(6,-4)}.
+\]
+\clearpage
+
+% ==================================================================
+% FLASHCARDS
+% ==================================================================
+\section{Flashcards - Κάρτες γρήγορης επανάληψης}
+Κάλυψε τη δεξιά στήλη και προσπάθησε να απαντήσεις προφορικά ή γραπτά. Μπορείς να κόψεις τις κάρτες κατά μήκος των γραμμών.
+
+\begin{tabularx}{\linewidth}{|>{\bfseries\color{Blue}}p{0.43\linewidth}|X|}
+\hline
+\rowcolor{BlueLight} \textbf{Ερώτηση} & \textbf{Απάντηση}\\ \hline
+Πώς γράφεται ένα διάνυσμα με συντεταγμένες $(x,y)$ στη βάση $\vec i,\vec j$; & $\vec a=x\vec i+y\vec j$.\\ \hline
+Πότε δύο διανύσματα είναι ίσα; & Όταν οι αντίστοιχες συντεταγμένες τους είναι ίσες.\\ \hline
+Πώς βρίσκω το $\vect{AB}$; & Αφαιρώ τις συντεταγμένες του $A$ από τις συντεταγμένες του $B$.\\ \hline
+Πώς προσθέτω δύο διανύσματα; & Προσθέτω τις πρώτες και τις δεύτερες συντεταγμένες χωριστά.\\ \hline
+Ποιος είναι ο τύπος του μέσου τμήματος; & $M\left(\frac{x_A+x_B}{2},\frac{y_A+y_B}{2}\right)$.\\ \hline
+Πώς υπολογίζω το βαρύκεντρο τριγώνου; & Παίρνω τους μέσους όρους των τριών τετμημένων και των τριών τεταγμένων.\\ \hline
+Πώς υπολογίζω τον συντελεστή διεύθυνσης του $(x,y)$; & $y/x$, εφόσον $x\ne0$. Για $x=0$ δεν ορίζεται.\\ \hline
+Ποιος είναι ο τύπος του μέτρου; & $\abs{\vec a}=\sqrt{x^2+y^2}$.\\ \hline
+Πότε δύο διανύσματα είναι παράλληλα; & Όταν $x_1y_2-y_1x_2=0$.\\ \hline
+Ποια είναι η απόσταση δύο σημείων; & Το μέτρο του διανύσματος που τα συνδέει.\\ \hline
+\end{tabularx}
+
+\vspace{0.6cm}
+\begin{tealbox}[\faI{check-circle}\quad Γρήγορος έλεγχος ανάκλησης]
+Μπορώ να απαντήσω σωστά σε όλες τις κάρτες χωρίς να κοιτάξω τις σημειώσεις; Αν όχι, σημειώνω τις κάρτες που χρειάζονται δεύτερη επανάληψη.
+\end{tealbox}
+\clearpage
+
+% ==================================================================
+% MINI TEST
+% ==================================================================
+\section{Mini Test - Έλεγχος 15 λεπτών}
+\begin{plainbox}[Οδηγίες]
+\textbf{Χρόνος:} 15 λεπτά \hfill \textbf{Σύνολο:} 20 μονάδες\\
+Χωρίς σημειώσεις και αριθμομηχανή. Να φαίνονται οι βασικές πράξεις και η αιτιολόγηση.
+\end{plainbox}
+
+\begin{enumerate}[label=\textbf{Θέμα \arabic*.}]
+  \item Να βρείτε τις συντεταγμένες του διανύσματος $\vec a=2\vec i-3\vec j$. \score{2}
+  \vspace{0.45cm}
+  \item Δίνονται $A(-1,2)$ και $B(3,5)$. Να βρείτε το $\vect{AB}$ και το μέτρο του. \score{3}
+  \vspace{0.65cm}
+  \item Αν $\vec a=(2,-1)$ και $\vec b=(-1,3)$, να υπολογίσετε το $2\vec a-\vec b$. \score{3}
+  \vspace{0.65cm}
+  \item Να βρείτε το μέσο του τμήματος με άκρα $A(0,4)$ και $B(6,-2)$. \score{3}
+  \vspace{0.65cm}
+  \item Να βρείτε τις τιμές του $k$ για τις οποίες τα διανύσματα $\vec u=(k,2)$ και $\vec v=(3,k-1)$ είναι παράλληλα. \score{4}
+  \vspace{0.65cm}
+  \item Να υπολογίσετε τον συντελεστή διεύθυνσης του διανύσματος $\vec w=(-2,6)$. \score{2}
+  \vspace{0.45cm}
+  \item Να βρείτε το βαρύκεντρο τριγώνου με κορυφές $A(0,0)$, $B(6,0)$ και $\Gamma(0,3)$. \score{3}
+  \vspace{0.45cm}
+\end{enumerate}
+\vfill
+\begin{tabularx}{\linewidth}{X X}
+\textbf{Βαθμός:} \shortblank\,/20 & \textbf{Χρόνος που χρειάστηκα:} \shortblank\\
+\end{tabularx}
+\clearpage
+
+% ==================================================================
+% MINI TEST SOLUTIONS
+% ==================================================================
+\section{Mini Test - Απαντήσεις και λύσεις}
+\begin{solutionbox}[Θέμα 1]
+Από τους συντελεστές των $\vec i,\vec j$ προκύπτει $\boxed{\vec a=(2,-3)}$.
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 2]
+\[
+\vect{AB}=(3-(-1),5-2)=(4,3),\qquad
+\abs{\vect{AB}}=\sqrt{4^2+3^2}=\boxed{5}.
+\]
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 3]
+\[
+2\vec a-\vec b=2(2,-1)-(-1,3)=(4,-2)+(1,-3)=\boxed{(5,-5)}.
+\]
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 4]
+\[
+M\left(\frac{0+6}{2},\frac{4+(-2)}{2}\right)=\boxed{M(3,1)}.
+\]
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 5]
+Παραλληλία σημαίνει μηδενική ορίζουσα:
+\[
+k(k-1)-2\cdot3=0\iff k^2-k-6=0\iff(k-3)(k+2)=0.
+\]
+Άρα $\boxed{k=3\text{ ή }k=-2}$.
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 6]
+Ο συντελεστής διεύθυνσης είναι $\lambda_{\vec w}=6/(-2)=\boxed{-3}$.
+\end{solutionbox}
+\begin{solutionbox}[Θέμα 7]
+$G\left(\frac{0+6+0}{3},\frac{0+0+3}{3}\right)=\boxed{G(2,1)}$.
+\end{solutionbox}
+
+\begin{amberbox}[\faI{clipboard-check}\quad Πώς ερμηνεύω το αποτέλεσμα]
+\begin{itemize}
+  \item $18$--$20$: πολύ καλή ετοιμότητα. Προχώρησε στο διαγώνισμα προσομοίωσης.
+  \item $14$--$17$: καλή βάση. Ξαναδούλεψε τα σημεία όπου έχασες μονάδες.
+  \item $10$--$13$: χρειάζεται στοχευμένη επανάληψη θεωρίας και βασικών ασκήσεων.
+  \item Κάτω από $10$: επέστρεψε στα λυμένα παραδείγματα και λύσε ξανά το Level 1.
+\end{itemize}
+Η βαθμολογική ζώνη είναι οδηγός αυτοαξιολόγησης και όχι σχολικός βαθμός.
+\end{amberbox}
+\clearpage
+
+% ==================================================================
+% MOCK EXAM
+% ==================================================================
+\section{Mock Test - Προσομοίωση διαγωνίσματος}
+\begin{plainbox}[Οδηγίες εξέτασης]
+\textbf{Διάρκεια:} 45 λεπτά \hfill \textbf{Σύνολο:} 100 μονάδες\\
+Να γράψεις ολοκληρωμένες λύσεις, με πράξεις και αιτιολόγηση. Προτείνεται να ξεκινήσεις από το θέμα που σου φαίνεται πιο προσιτό.
+\end{plainbox}
+
+\begin{enumerate}[label=\textbf{ΘΕΜΑ \Alph*.}]
+  \item \textbf{Βασικές γνώσεις} \hfill \textbf{(20 μονάδες)}
+  \begin{enumerate}[label=\alph*)]
+    \item Να γράψετε σε μορφή συντεταγμένων το διάνυσμα $\vec u=-3\vec i+4\vec j$. \score{5}
+    \item Να βρείτε τις συντεταγμένες του $\vect{AB}$, αν $A(2,-1)$ και $B(6,2)$. \score{7}
+    \item Να υπολογίσετε το μέτρο του διανύσματος $\vec v=(-5,12)$. \score{8}
+  \end{enumerate}
+  \vspace{0.25cm}
+  \item \textbf{Πράξεις διανυσμάτων} \hfill \textbf{(25 μονάδες)}
+
+  Δίνονται $\vec a=(1,-2)$ και $\vec b=(3,1)$.
+  \begin{enumerate}[label=\alph*)]
+    \item Να υπολογίσετε το $2\vec a-\vec b$. \score{10}
+    \item Να υπολογίσετε το μέτρο του διανύσματος που βρήκατε. \score{7}
+    \item Να βρείτε τις συντεταγμένες του $\vec c=3\vec a+2\vec b$. \score{8}
+  \end{enumerate}
+  \vspace{0.25cm}
+  \item \textbf{Μέσο τμήματος και άγνωστο άκρο} \hfill \textbf{(25 μονάδες)}
+
+  Δίνονται το σημείο $A(-2,1)$ και το μέσο $M(1,3)$ του τμήματος $AB$.
+  \begin{enumerate}[label=\alph*)]
+    \item Να βρείτε τις συντεταγμένες του σημείου $B$. \score{10}
+    \item Να υπολογίσετε τα διανύσματα $\vect{AM}$ και $\vect{MB}$ και να επαληθεύσετε ότι είναι ίσα. \score{8}
+    \item Να βρείτε τις συντεταγμένες του $\vect{AB}$ και το μέτρο του. \score{7}
+  \end{enumerate}
+  \vspace{0.25cm}
+  \item \textbf{Παραλληλία, συντελεστής διεύθυνσης και βαρύκεντρο} \hfill \textbf{(30 μονάδες)}
+  \begin{enumerate}[label=\alph*)]
+    \item Να βρείτε τις τιμές του $\lambda$ ώστε τα διανύσματα $\vec u=(\lambda,2)$ και $\vec v=(3,\lambda-1)$ να είναι παράλληλα. \score{12}
+    \item Για $\lambda=3$, να υπολογίσετε τον συντελεστή διεύθυνσης του διανύσματος $\vec u=(\lambda,2)$. \score{8}
+    \item Να βρείτε το βαρύκεντρο του τριγώνου με κορυφές $A(0,0)$, $B(6,0)$ και $\Gamma(0,3)$. \score{10}
+  \end{enumerate}
+\end{enumerate}
+\vfill
+\begin{tabularx}{\linewidth}{X X}
+\textbf{Τελικός βαθμός:} \shortblank\,/100 & \textbf{Χρόνος ολοκλήρωσης:} \shortblank\\
+\end{tabularx}
+\clearpage
+
+% ==================================================================
+% MOCK SOLUTIONS
+% ==================================================================
+\section{Mock Test - Ενδεικτικές λύσεις}
+\begin{solutionbox}[Θέμα Α - Βασικές γνώσεις]
+\begin{enumerate}[label=\alph*)]
+  \item $\vec u=(-3,4)$.
+  \item $\vect{AB}=(6-2,2-(-1))=\boxed{(4,3)}$.
+  \item $\abs{\vec v}=\sqrt{(-5)^2+12^2}=\sqrt{25+144}=\boxed{13}$.
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[Θέμα Β - Πράξεις διανυσμάτων]
+\begin{enumerate}[label=\alph*)]
+  \item $2\vec a-\vec b=2(1,-2)-(3,1)=(2,-4)-(3,1)=\boxed{(-1,-5)}$.
+  \item $\abs{(-1,-5)}=\sqrt{1+25}=\boxed{\sqrt{26}}$.
+  \item $3\vec a+2\vec b=3(1,-2)+2(3,1)=(3,-6)+(6,2)=\boxed{(9,-4)}$.
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[Θέμα Γ - Μέσο τμήματος και άγνωστο άκρο]
+\begin{enumerate}[label=\alph*)]
+  \item Εφόσον $M(1,3)$ είναι μέσο του $AB$, έχουμε
+  $\frac{-2+x_B}{2}=1$ και $\frac{1+y_B}{2}=3$. Άρα $x_B=4$, $y_B=5$ και $\boxed{B(4,5)}$.
+  \item $\vect{AM}=(1-(-2),3-1)=(3,2)$ και $\vect{MB}=(4-1,5-3)=(3,2)$. Επομένως $\boxed{\vect{AM}=\vect{MB}}$.
+  \item $\vect{AB}=(4-(-2),5-1)=(6,4)$ και $AB=\sqrt{6^2+4^2}=\sqrt{52}=\boxed{2\sqrt{13}}$.
+\end{enumerate}
+\end{solutionbox}
+
+\begin{solutionbox}[Θέμα Δ - Παραλληλία, συντελεστής διεύθυνσης και βαρύκεντρο]
+\begin{enumerate}[label=\alph*)]
+  \item $\lambda(\lambda-1)-2\cdot3=0\iff\lambda^2-\lambda-6=0\iff(\lambda-3)(\lambda+2)=0$. Άρα $\boxed{\lambda=3\text{ ή }\lambda=-2}$.
+  \item Για $\lambda=3$ έχουμε $\vec u=(3,2)$, οπότε $\lambda_{\vec u}=2/3$. Άρα ο συντελεστής διεύθυνσης είναι $\boxed{\frac23}$.
+  \item $G\left(\frac{0+6+0}{3},\frac{0+0+3}{3}\right)=\boxed{G(2,1)}$.
+\end{enumerate}
+\end{solutionbox}
+\clearpage
+
+% ==================================================================
+% EXERCISE ANSWERS
+% ==================================================================
+\section{Απαντήσεις τράπεζας ασκήσεων}
+Οι απαντήσεις δίνονται συνοπτικά για γρήγορο έλεγχο. Όπου χρειάζεται, να ξαναγράφεις την πλήρη αιτιολόγηση.
+
+\subsection*{Level 1}
+\begin{enumerate}[label=\textbf{1.\arabic*}]
+  \item α) $(4,-3)$, β) $(-2,5)$, γ) $(-1,-1)$, δ) $(7,0)$.
+  \item α) $(2,2)$, β) $(4,-6)$, γ) $(6,-4)$, δ) $(3,-12)$.
+  \item $\vect{AB}=(4,3)$ και $\abs{\vect{AB}}=5$.
+  \item $M(2,2)$.
+  \item $|\vec a|=5$ και $|\vec b|=13$.
+  \item $3(2,-3)-2(1,4)=(6,-9)-(2,8)=\boxed{(4,-17)}$.
+  \item $\lambda_{\vec u}=-2/4=\boxed{-\frac12}$.
+  \item $G\left(\frac{0+6+0}{3},\frac{0+0+9}{3}\right)=\boxed{G(2,3)}$.
+\end{enumerate}
+
+\subsection*{Level 2}
+\begin{enumerate}[label=\textbf{2.\arabic*}]
+  \item $k=3$ ή $k=-2$.
+  \item $\vect{AB}=(4,2)$, $\vect{A\Gamma}=(6,-4)$ και η ορίζουσα $4(-4)-2(6)=-28\ne0$. Δεν είναι συνευθειακά.
+  \item Από $M=(1,3)$ και $A=(-2,5)$ προκύπτει $B=(4,1)$.
+  \item $\vec x=2(2,1)+3(-1,3)=(1,11)$ και $|\vec x|=\sqrt{122}$.
+  \item $\vect{B\Gamma}=(2,-4)=\vect{A\Delta}$, άρα $\Delta=(2,-3)$.
+  \item $\lambda_{\vec u}=6/(-3)=\boxed{-2}$.
+  \item $G\left(\frac{1+4+1}{3},\frac{2+2+8}{3}\right)=\boxed{G(2,4)}$.
+\end{enumerate}
+
+\subsection*{Level 3}
+\begin{enumerate}[label=\textbf{3.\arabic*}]
+  \item $\vect{B\Gamma}=(2,4)=\vect{A\Delta}$, άρα $\Delta=(4,3)$. Τομή διαγωνίων: μέσο του $A\Gamma$, δηλαδή $(5,\frac52)$.
+  \item $-\lambda-2(\lambda+1)=0\Rightarrow -3\lambda-2=0$, άρα $\lambda=-\frac23$.
+  \item $\vect{AB}=(3,4)$ και $\vect{A\Gamma}=(6,8)=2\vect{AB}$. Τα σημεία είναι συνευθειακά.
+  \item Κέντρο το μέσο $M(1,3)$. Διάμετρος $AB=\sqrt{6^2+4^2}=2\sqrt{13}$.
+  \item Από $G=(A+B+\Gamma)/3$ προκύπτει $\Gamma=3G-A-B=(6,3)-(0,0)-(3,0)=\boxed{(3,3)}$.
+\end{enumerate}
+\clearpage
+
+% ==================================================================
+% PERSONAL ERROR LOG + EXAM DAY
+% ==================================================================
+\section{Το προσωπικό μου αρχείο λαθών}
+Κάθε φορά που κάνεις λάθος, μην περιορίζεσαι στη διόρθωση. Κατέγραψε \textbf{τι σε οδήγησε στο λάθος} και ποιον κανόνα θα εφαρμόσεις την επόμενη φορά.
+
+\begin{tabularx}{\linewidth}{|p{0.12\linewidth}|p{0.26\linewidth}|p{0.28\linewidth}|X|}
+\hline
+\rowcolor{BlueLight}\textbf{Άσκηση} & \textbf{Το λάθος μου} & \textbf{Γιατί έγινε;} & \textbf{Τι θα θυμάμαι την επόμενη φορά;}\\ \hline
+\rule{0pt}{1.25cm} & & & \\ \hline
+\rule{0pt}{1.25cm} & & & \\ \hline
+\rule{0pt}{1.25cm} & & & \\ \hline
+\rule{0pt}{1.25cm} & & & \\ \hline
+\end{tabularx}
+
+\vspace{0.6cm}
+\section{Exam Day - Την ημέρα του διαγωνίσματος}
+\subsection{Πριν ξεκινήσω}
+\begin{itemize}[label=\checkbox]
+  \item Έχω επαναλάβει τους βασικούς τύπους.
+  \item Μπορώ να βρίσκω το $\vect{AB}$ χωρίς να μπερδεύω τη σειρά αφαίρεσης.
+  \item Μπορώ να υπολογίζω γραμμικούς συνδυασμούς και μέτρα.
+  \item Έχω λύσει τουλάχιστον ένα παράδειγμα για μέσο τμήματος και βαρύκεντρο.
+  \item Ξέρω πότε ο συντελεστής διεύθυνσης ορίζεται και πώς υπολογίζεται.
+  \item Έχω ελέγξει το προσωπικό μου αρχείο λαθών.
+\end{itemize}
+
+\subsection{Κατά τη διάρκεια}
+\begin{enumerate}
+  \item Διαβάζω όλη την εκφώνηση και υπογραμμίζω τι ζητείται.
+  \item Καταγράφω τα δεδομένα με καθαρή σημειογραφία.
+  \item Γράφω τον κατάλληλο τύπο πριν αντικαταστήσω αριθμούς.
+  \item Δείχνω τις πράξεις και αιτιολογώ τα συμπεράσματα.
+  \item Αφήνω χρόνο για έλεγχο προσήμων, αφαίρεσης και τετραγωνικών ριζών.
+\end{enumerate}
+
+\begin{tealbox}[\faI{flag-checkered}\quad Η τελευταία μου υπενθύμιση]
+Στα διανύσματα, το σχήμα και οι συντεταγμένες περιγράφουν την ίδια γεωμετρική ιδέα με δύο διαφορετικούς τρόπους. Όταν δυσκολεύομαι, επιστρέφω στο νόημα: από πού ξεκινώ, πού καταλήγω και ποια μετατόπιση περιγράφω;
+\end{tealbox}
+\clearpage
+
+% ==================================================================
+% FINAL SUMMARY PAGE
+% ==================================================================
+\section*{Ο χάρτης του MATH EXAM KIT}
+\addcontentsline{toc}{section}{Ο χάρτης του MATH EXAM KIT}
+\begin{center}
+{\sffamily\bfseries\color{Blue}\Large Τι περιλαμβάνει το πακέτο και πώς το χρησιμοποιώ}
+\end{center}
+
+\small
+\begin{tabularx}{\linewidth}{>{\centering\arraybackslash}p{0.08\linewidth} >{\bfseries\sffamily}p{0.29\linewidth} X}
+\toprule
+\textbf{\#} & \textbf{Έγγραφο / εργαλείο} & \textbf{Σύντομη περιγραφή και χρήση}\\
+\midrule
+1 & Οδηγός χρήσης & Δείχνει τη σειρά μελέτης και προτείνει πλάνο 20, 45 ή 90 λεπτών.\\
+2 & Διαγνωστικό checklist & Βοηθά τον μαθητή να εντοπίσει τι γνωρίζει και πού χρειάζεται επανάληψη.\\
+3 & Συνοπτική θεωρία & Συγκεντρώνει τις βασικές έννοιες: συντεταγμένες, πράξεις, μέσο, βαρύκεντρο, μέτρο, παραλληλία και συντελεστή διεύθυνσης.\\
+4 & Φύλλο τύπων & Περιέχει τους τύπους για πράξεις, $\vect{AB}$, μέσο, βαρύκεντρο, μέτρο, απόσταση, παραλληλία και συντελεστή διεύθυνσης.\\
+5 & Φύλλα μεθοδολογίας & Δίνουν βήματα επίλυσης για διανύσματα με γνωστά άκρα, πράξεις, μέσο, βαρύκεντρο, παραλληλία και συντελεστή διεύθυνσης.\\
+6 & Λυμένα παραδείγματα & Δείχνουν εφαρμογές σε πράξεις, παραλληλόγραμμα, παραμέτρους, βαρύκεντρο και συντελεστή διεύθυνσης.\\
+7 & Τράπεζα ασκήσεων & Περιλαμβάνει βασικές, τυπικές και απαιτητικές ασκήσεις με διαβάθμιση.\\
+8 & Find the Mistake & Εκπαιδεύει στον εντοπισμό και στη διόρθωση συνηθισμένων λαθών.\\
+9 & Flashcards & Μικρές ερωτήσεις--απαντήσεις για γρήγορη ανάκληση της θεωρίας.\\
+10 & Mini Test & Σύντομος έλεγχος 15 λεπτών με βαθμολογία και λύσεις.\\
+11 & Mock Test & Πλήρης προσομοίωση 45 λεπτών με τέσσερα θέματα και 100 μονάδες.\\
+12 & Απαντήσεις και λύσεις & Επιτρέπουν αυτοδιόρθωση και έλεγχο της πορείας επίλυσης.\\
+13 & Ημερολόγιο λαθών & Καταγράφει τα επαναλαμβανόμενα λάθη και τον κανόνα αποφυγής τους.\\
+14 & Exam Day checklist & Οργανώνει την τελική επανάληψη και τη στρατηγική κατά τη διάρκεια του διαγωνίσματος.\\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.5cm}
+\begin{bluebox}[\faI{graduation-cap}\quad Η προτεινόμενη διαδρομή του μαθητή]
+\begin{center}
+\textbf{Διαγνωστικός έλεγχος}
+$\;\longrightarrow\;$ \textbf{Θεωρία και τύποι}
+$\;\longrightarrow\;$ \textbf{Μεθοδολογία και παραδείγματα}
+$\;\longrightarrow\;$ \textbf{Ασκήσεις}
+$\;\longrightarrow\;$ \textbf{Mini Test}
+$\;\longrightarrow\;$ \textbf{Mock Test}
+\end{center}
+Το kit χρησιμοποιείται επαναληπτικά: μετά τον έλεγχο των λαθών ο μαθητής επιστρέφει μόνο στις ενότητες που χρειάζεται, αντί να ξαναδιαβάζει όλο το υλικό από την αρχή.
+\end{bluebox}
+
+\vspace{0.2cm}
+\begin{center}
+{\sffamily\bfseries\color{Ink}\Large Καλή προετοιμασία!}\par
+{\sffamily\small\color{GrayText}Κατανόηση \;\textbullet\; Εξάσκηση \;\textbullet\; Αυτοπεποίθηση}
+\end{center}
+
+\vspace{0.15cm}
+{\scriptsize\color{GrayText}\textbf{Πηγή αναφοράς ύλης:} Ψηφιακό Σχολικό Βιβλίο, «Μαθηματικά (Β΄ Λυκείου Θετικών Σπουδών)», §1.4 «Συντεταγμένες στο επίπεδο». Το παρόν αποτελεί πρωτότυπο υποστηρικτικό εκπαιδευτικό υλικό με αυτοτελή παραδείγματα και ασκήσεις. \url{https://www.ebooks.edu.gr/ebooks/v/html/8547/2754/Mathimatika-B-Lykeiou-Thetikon-Spoudon_html-apli/}}
+
+\end{document}
